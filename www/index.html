@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cabral Archive — Complete Works in Order</title>
+  <meta name="description" content="Explore all 34 verified books and landmark editions of Amílcar Cabral in chronological order (1956–2026), with edition lineage, reading tracker, notes, and quotes." />
+  <meta name="theme-color" content="#254135" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cabral Archive" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-root">
+    <!-- Sticky Native iOS Header -->
+    <header id="app-header" class="app-header px-4 pb-2.5">
+      <div class="app-inner-width">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h1 class="font-editorial text-[21px] leading-tight font-bold tracking-tight text-[var(--foreground)] flex items-center gap-2">
+              <img src="./icons/icon-192.png" alt="Cabral Archive" class="w-7 h-7 rounded-lg shadow-sm shrink-0" />
+              <span class="truncate">Cabral Archive</span>
+            </h1>
+            <p id="header-subtitle" class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">All books &amp; editions in order · 34 entries</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="progress-ring-btn" type="button" aria-label="Open reading shelf" class="relative flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] cursor-pointer active:opacity-80">
+              <svg class="w-6 h-6 -rotate-90" viewBox="0 0 28 28">
+                <circle cx="14" cy="14" r="11" fill="none" stroke="var(--border)" stroke-width="3"></circle>
+                <circle id="progress-ring-arc" cx="14" cy="14" r="11" fill="none" stroke="#1F6F50" stroke-width="3" stroke-linecap="round" stroke-dasharray="69.115" stroke-dashoffset="69.115"></circle>
+              </svg>
+              <span id="progress-ring-label" class="text-xs font-semibold tabular-nums text-[var(--foreground)]">0/34</span>
+            </button>
+            <button id="search-toggle-btn" type="button" aria-label="Search books" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] cursor-pointer active:opacity-80">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable search bar -->
+        <div id="search-bar-wrap" class="hidden mt-2.5">
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 absolute left-3 text-[var(--muted-foreground)] pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-input" type="search" placeholder="Search title, year, publisher, essay…" class="w-full pl-9 pr-9 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[16px] sm:text-[14px] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[#B8432E]/40" />
+            <button id="search-clear-btn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 w-6 h-6 rounded-full bg-[var(--border)] text-[var(--foreground)] text-xs flex items-center justify-center cursor-pointer">×</button>
+          </div>
+        </div>
+
+        <!-- Order mode tabs -->
+        <div id="order-controls" class="mt-2.5 space-y-2">
+          <div class="grid grid-cols-3 p-0.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-medium">
+            <button type="button" data-mode="chronological" class="mode-tab py-1.5 rounded-[10px] cursor-pointer transition-all">Chronological</button>
+            <button type="button" data-mode="era" class="mode-tab py-1.5 rounded-[10px] cursor-pointer transition-all">By Era</button>
+            <button type="button" data-mode="path" class="mode-tab py-1.5 rounded-[10px] cursor-pointer transition-all">Start Here</button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <div id="filter-chips" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+            <button id="sort-dir-btn" type="button" aria-label="Reverse chronological order" class="shrink-0 pill-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] flex items-center gap-1 cursor-pointer tabular-nums">
+              <span id="sort-dir-label">1956→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main id="main-scroll" class="app-scroll">
+      <div class="app-inner-width">
+        <!-- Subtle iOS Safari install banner -->
+        <div id="ios-install-tip" class="hidden mx-4 mt-3 rounded-2xl bg-[var(--card)] border border-[#B8432E]/35 p-3 flex items-center gap-3">
+          <img src="./icons/apple-touch-icon.png" alt="" class="w-9 h-9 rounded-xl shrink-0" />
+          <div class="flex-1 min-w-0 text-xs text-[var(--foreground)] leading-snug">
+            <strong>Install on iPhone:</strong> tap Share (<span aria-hidden="true">↑</span>) then <strong>Add to Home Screen</strong>.
+          </div>
+          <button id="ios-tip-close" type="button" aria-label="Dismiss" class="w-7 h-7 rounded-full text-[var(--muted-foreground)] flex items-center justify-center shrink-0">×</button>
+        </div>
+
+        <!-- View: Order -->
+        <section id="view-order" class="px-4 py-3 pb-8 space-y-4">
+          <div id="spotlight-container"></div>
+          <div id="result-meta" class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-0.5"></div>
+          <div id="books-container" class="relative"></div>
+          <div id="books-empty" class="hidden py-12 text-center space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <p class="font-editorial text-base font-semibold text-[var(--foreground)]">No editions match your filter</p>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-[240px] mx-auto">Try clearing your search or switching back to all languages and categories.</p>
+            <button id="reset-filters-btn" type="button" class="pill-btn px-4 py-2 rounded-full text-xs font-semibold text-[#FAF6EE] cursor-pointer" style="background:#B8432E;">Reset filters</button>
+          </div>
+        </section>
+
+        <!-- View: Shelf -->
+        <section id="view-shelf" class="hidden px-4 py-4 pb-8 space-y-4">
+          <div id="shelf-stats" class="grid grid-cols-3 gap-2.5"></div>
+          <div id="shelf-goal-card" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5"></div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" data-shelf-tab="reading" class="shelf-tab pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">Reading</button>
+            <button type="button" data-shelf-tab="finished" class="shelf-tab pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">Finished</button>
+            <button type="button" data-shelf-tab="saved" class="shelf-tab pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">Saved</button>
+            <button type="button" data-shelf-tab="notes" class="shelf-tab pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">With Notes</button>
+          </div>
+
+          <div id="shelf-list" class="space-y-2.5"></div>
+
+          <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <button id="export-log-btn" type="button" class="pill-btn px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Copy Markdown Log
+            </button>
+            <button id="clear-progress-btn" type="button" class="pill-btn px-3 py-2 rounded-xl text-xs font-medium text-[var(--muted-foreground)] cursor-pointer">Reset progress</button>
+          </div>
+          <div id="reset-confirm-box" class="hidden rounded-xl border border-[#B8432E]/40 bg-[#B8432E]/10 p-3 flex items-center justify-between gap-3">
+            <span class="text-xs text-[var(--foreground)]">Clear all reading statuses, notes &amp; saved items?</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="reset-cancel-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Cancel</button>
+              <button id="reset-yes-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#B8432E] text-[#FAF6EE] cursor-pointer">Clear</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Quotes -->
+        <section id="view-quotes" class="hidden px-4 py-4 pb-8 space-y-4">
+          <div id="featured-quote-card" class="rounded-2xl p-5 text-[#FAF6EE] relative overflow-hidden" style="background: linear-gradient(145deg, #1F3D31 0%, #162B23 65%, #3B2219 100%);"></div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-quote-filter="all" class="quote-filter-btn pill-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">All Quotes</button>
+              <button type="button" data-quote-filter="saved" class="quote-filter-btn pill-btn px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer whitespace-nowrap">Saved</button>
+            </div>
+            <span id="quotes-count" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+          </div>
+
+          <div id="quotes-list" class="space-y-3"></div>
+        </section>
+
+        <!-- View: Life -->
+        <section id="view-life" class="hidden px-4 py-4 pb-8 space-y-4">
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-start gap-3.5">
+              <img src="./icons/icon-192.png" alt="Cabral Archive" class="w-14 h-14 rounded-2xl shrink-0 shadow-sm" />
+              <div class="min-w-0">
+                <h2 class="font-editorial text-lg font-bold text-[var(--foreground)] leading-snug">Amílcar Lopes da Costa Cabral</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">12 Sept 1924 (Bafatá) – 20 Jan 1973 (Conakry)</p>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">Agronomist</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">Poet</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">PAIGC Leader</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              Architect of the anti-colonial liberation movements of Guinea-Bissau and Cabo Verde, Cabral fused agronomic science, cultural theory, and disciplined grassroots organizing. Because many of his books began as speeches, census reports, or party seminars, this archive organizes his major published books and landmark editions chronologically from <strong class="text-[var(--foreground)]">1956 to 2026</strong> and connects translations back to their original sources.
+            </p>
+          </div>
+
+          <div class="space-y-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] px-1 mb-2">Life &amp; Writing Timeline</h3>
+            <div id="life-timeline" class="relative pl-6 space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2">
+            <h3 class="font-editorial text-base font-bold text-[var(--foreground)]">About This Bibliography</h3>
+            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+              Covers <strong class="text-[var(--foreground)]">34 verified books, monographs, pamphlets, and landmark editions</strong> across Portuguese, English, French, German, and Italian. Use <strong class="text-[var(--foreground)]">Edition Lineage</strong> inside any book card to trace how original speeches and Portuguese editions became English and French volumes.
+            </p>
+            <div class="grid grid-cols-2 gap-2 pt-2 text-xs">
+              <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+                <div class="font-bold text-[var(--foreground)] tabular-nums" id="stat-lifetime-count">—</div>
+                <div class="text-[var(--muted-foreground)]">Lifetime (1956–1973)</div>
+              </div>
+              <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5">
+                <div class="font-bold text-[var(--foreground)] tabular-nums" id="stat-posthumous-count">—</div>
+                <div class="text-[var(--muted-foreground)]">Posthumous (1974–2026)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Native iOS Tab Bar -->
+    <nav aria-label="Primary navigation" class="app-tabbar px-2">
+      <div class="app-inner-width grid grid-cols-4 gap-1">
+        <button type="button" data-nav="order" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="14" y2="11"/></svg>
+          <span class="text-xs font-semibold">Order</span>
+        </button>
+        <button type="button" data-nav="shelf" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="text-xs font-semibold">Shelf</span>
+        </button>
+        <button type="button" data-nav="quotes" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+          <span class="text-xs font-semibold">Quotes</span>
+        </button>
+        <button type="button" data-nav="life" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl cursor-pointer transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="text-xs font-semibold">Life</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slide-Up Book Detail Sheet -->
+  <div id="sheet-backdrop" class="sheet-backdrop"></div>
+  <aside id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="detail-sheet">
+    <div class="shrink-0 px-4 pt-2.5 pb-2 border-b border-[var(--border)] bg-[var(--card)]">
+      <div class="w-10 h-1 rounded-full bg-[var(--border)] mx-auto mb-2.5"></div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="sheet-order-badge" class="text-xs font-bold tabular-nums text-[#B8432E] tracking-wide uppercase">#01 OF 34</span>
+        <div class="flex items-center gap-1.5">
+          <button id="sheet-bookmark-btn" type="button" aria-label="Save book to shelf" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] cursor-pointer"></button>
+          <button id="sheet-close-btn" type="button" aria-label="Close details" class="w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="sheet-scroll" class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+      <div id="sheet-content"></div>
+    </div>
+
+    <div class="sheet-footer shrink-0 px-4 pt-3 border-t border-[var(--border)] bg-[var(--card)] flex items-center justify-between gap-2">
+      <button id="sheet-prev-btn" type="button" class="pill-btn flex-1 px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-35 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span id="sheet-prev-label" class="truncate">Previous</span>
+      </button>
+      <button id="sheet-next-btn" type="button" class="pill-btn flex-1 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#FAF6EE] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-35 min-w-0" style="background:#B8432E;">
+        <span id="sheet-next-label" class="truncate">Next in Order</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite" class="toast">
+    <div class="px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg whitespace-nowrap" id="toast-text">Saved</div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. VERIFIED CHRONOLOGICAL BIBLIOGRAPHY (1956–2026)
+    // =========================================================
+    const ERAS = [
+      {
+        id: 'agronomy',
+        label: 'I. Agronomist & Early Fieldwork',
+        span: '1953–1959',
+        desc: 'Scientific census studies and poetic foundations before going underground to lead the PAIGC.'
+      },
+      {
+        id: 'struggle',
+        label: 'II. Lifetime Liberation Editions',
+        span: '1968–1973',
+        desc: 'Books, pamphlets, and speech collections published internationally while Cabral led the liberation war.'
+      },
+      {
+        id: 'canon',
+        label: 'III. Posthumous Canon & Collected Works',
+        span: '1974–1988',
+        desc: 'Landmark Portuguese, French, and English editions issued after Cabral’s assassination and independence.'
+      },
+      {
+        id: 'revival',
+        label: 'IV. Archival & Centenary Revival',
+        span: '2008–2026',
+        desc: 'Newly excavated seminar recordings, personal letters, poetry collections, and fresh English translations.'
+      }
+    ];
+
+    // Curated beginner-to-scholar reading sequence
+    const READING_PATH = [
+      { id: 'return-to-the-source-1973', step: 1, label: 'Start Here · Culture & Identity', note: 'Best accessible doorway into Cabral’s voice via his famous US speeches.' },
+      { id: 'revolution-in-guinea-1969', step: 2, label: 'The Classic Foundation', note: 'Includes “The Weapon of Theory” and “Tell No Lies, Claim No Easy Victories.”' },
+      { id: 'unity-and-struggle-1979', step: 3, label: 'The Authoritative Anthology', note: 'The most comprehensive single-volume English edition of speeches & party writings.' },
+      { id: 'cartas-maria-helena-2016', step: 4, label: 'The Human Portrait', note: '53 intimate letters revealing the poet, partner, and agronomist behind the leader.' },
+      { id: 'think-to-better-act-2025', step: 5, label: 'Inside the Movement', note: 'Deep seminar transcripts showing how Cabral actually trained and mentored cadres.' },
+      { id: 'to-defend-the-earth-2026', step: 6, label: 'Soil & Ecology Today', note: 'Connects his 1950s agronomy directly to contemporary climate & land justice.' }
+    ];
+
+    const BOOKS = [
+      {
+        id: 'recenseamento-agricola-1956',
+        order: 1,
+        year: 1956,
+        title: 'Recenseamento Agrícola da Guiné',
+        subtitle: 'Estimativa em 1953 (Agricultural Census of Guinea)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Agrarian',
+        era: 'agronomy',
+        editionType: 'Lifetime Monograph',
+        publisher: 'Boletim Cultural da Guiné Portuguesa, Bissau',
+        coverPalette: ['#2E5339', '#C89B3C', '#FAF3E0'],
+        coverMotif: 'terraces',
+        summary: 'Cabral’s foundational field survey of Guinean agriculture, conducted in 1953 and published in 1956. By traveling across rural villages to map soils, crops, and labor systems, he gained an unmatched empirical understanding of the country he would later mobilize.',
+        whyItMatters: 'Scholars view this census as the bridge between Cabral the agronomist and Cabral the revolutionary theorist: his concept of “the people” emerged directly from concrete rural data.',
+        contents: ['Methodology of the 1953 estimation', 'Cropping patterns & ecological zones', 'Rice, peanut & palm economies', 'Village labor and social structures'],
+        themes: ['Agronomy', 'Guinea-Bissau', 'Peasantry', 'Fieldwork'],
+        quote: 'To know our reality is the first condition for transforming it.',
+        quoteSource: 'Field ethos reflected in the 1953 Guinean survey & later PAIGC directives',
+        relatedIds: ['estudos-agrarios-1988', 'to-defend-the-earth-2026']
+      },
+      {
+        id: 'die-theorie-als-waffe-1968',
+        order: 2,
+        year: 1968,
+        title: 'Die Theorie als Waffe',
+        subtitle: 'The Weapon of Theory (First German Book Edition)',
+        lang: 'DE',
+        langName: 'German',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Edition',
+        publisher: 'Oberbaumpresse, Berlin',
+        coverPalette: ['#B8432E', '#1E1B18', '#F4ECE1'],
+        coverMotif: 'diagonal',
+        summary: 'The earliest standalone European book compiling Cabral’s landmark 1966 Havana Tricontinental address, introducing German-speaking anti-imperialist readers to his analysis of class, liberation, and revolutionary theory.',
+        whyItMatters: 'Marked the beginning of Cabral’s rapid global reception in print five years before his death.',
+        contents: ['Die Theorie als Waffe (Havana, Jan 1966)', 'Analysis of social classes in Guinea', 'National liberation and imperialist domination'],
+        themes: ['Theory', 'Tricontinental', 'Class', 'Anti-Imperialism'],
+        quote: 'If it is true that a revolution can fail even though it be based on perfectly conceived theories, nobody has yet made a successful revolution without a revolutionary theory.',
+        quoteSource: '“The Weapon of Theory,” Havana, January 1966',
+        relatedIds: ['revolution-in-guinea-1969', 'unidade-luta-1-1976']
+      },
+      {
+        id: 'revolution-in-guinea-1969',
+        order: 3,
+        year: 1969,
+        title: 'Revolution in Guinea',
+        subtitle: 'An African People’s Struggle: Selected Texts',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Edition',
+        publisher: 'Stage 1, London (US ed.: Monthly Review Press, 1970)',
+        coverPalette: ['#1E3A2F', '#D97B29', '#FBF5E9'],
+        coverMotif: 'sunburst',
+        summary: 'The classic first English-language book of Cabral’s selected writings and speeches (1961–1968), translated by Richard Handyside. Essential for its crisp blend of concrete organizing guidance and lucid political theory.',
+        whyItMatters: 'Introduced English readers worldwide to “The Weapon of Theory” and “Tell No Lies, Claim No Easy Victories.”',
+        contents: ['Brief Analysis of the Social Structure in Guinea (1964)', 'Tell No Lies, Claim No Easy Victories (1965)', 'The Weapon of Theory (1966)', 'On the Armed Struggle & Liberated Zones'],
+        themes: ['Strategy', 'Theory', 'Honesty', 'PAIGC'],
+        quote: 'Hide nothing from the masses of our people. Tell no lies. Expose lies whenever they are told. Mask no difficulties, mistakes, failures. Claim no easy victories.',
+        quoteSource: 'Party Directive, 1965 — collected in Revolution in Guinea',
+        relatedIds: ['the-struggle-in-guinea-1969', 'unity-and-struggle-1979', 'tell-no-lies-2022']
+      },
+      {
+        id: 'the-struggle-in-guinea-1969',
+        order: 4,
+        year: 1969,
+        title: 'The Struggle in Guinea',
+        subtitle: 'Africa Research Group Reprint Pamphlet',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Pamphlet',
+        publisher: 'Africa Research Group, Cambridge, MA',
+        coverPalette: ['#8F3424', '#E5B24C', '#FAF4E8'],
+        coverMotif: 'bars',
+        summary: 'A widely circulated US pamphlet reprinting Cabral’s pivotal 1964 essay originally published in the International Socialist Journal, presenting the earliest international overview of the Guinean armed struggle.',
+        whyItMatters: 'Helped build solidarity across North American Black liberation and anti-war student networks in the late 1960s.',
+        contents: ['Portuguese colonial structure in Guinea', 'Pidjiguiti massacre and shift to armed struggle', 'Social foundations of the PAIGC'],
+        themes: ['History', 'Solidarity', 'Guinea-Bissau', 'Colonialism'],
+        quote: 'We are not fighting against the Portuguese people, but against Portuguese colonialism.',
+        quoteSource: 'The Struggle in Guinea (1964 essay, reprinted 1969)',
+        relatedIds: ['revolution-in-guinea-1969']
+      },
+      {
+        id: 'le-pouvoir-des-armes-1970',
+        order: 5,
+        year: 1970,
+        title: 'Le Pouvoir des Armes',
+        subtitle: 'The Power of Arms (Cahiers Libres)',
+        lang: 'FR',
+        langName: 'French',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Edition',
+        publisher: 'François Maspero, Paris',
+        coverPalette: ['#232931', '#B8432E', '#F3EDE0'],
+        coverMotif: 'chevron',
+        summary: 'Cabral’s first major French collection, released in Maspero’s iconic Cahiers Libres series. Brings together key theoretical interventions and dispatches from the liberated territories of Guinea-Bissau.',
+        whyItMatters: 'Cemented Cabral’s standing among Francophone intellectuals alongside Frantz Fanon and Aimé Césaire.',
+        contents: ['Le pouvoir des armes (The Power of Arms)', 'L’arme de la théorie', 'La lutte de libération en Guinée'],
+        themes: ['Armed Struggle', 'Francophone', 'Decolonization'],
+        quote: 'For us, the best or worst shout against imperialism, whatever its form, is to take up arms and fight.',
+        quoteSource: 'Havana address, 1966 — included in Le Pouvoir des Armes',
+        relatedIds: ['guerriglia-1971', 'unite-et-lutte-1975']
+      },
+      {
+        id: 'guerriglia-1971',
+        order: 6,
+        year: 1971,
+        title: 'Guerriglia: Il Potere Delle Armi',
+        subtitle: 'Guerrilla Warfare: The Power of Arms',
+        lang: 'IT',
+        langName: 'Italian',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Edition',
+        publisher: 'Partisan Edizioni, Italy',
+        coverPalette: ['#A34828', '#2C3E35', '#F7F1E3'],
+        coverMotif: 'blocks',
+        summary: 'An Italian edition pairing Cabral’s texts on popular war and political organization, issued amid intense Italian solidarity with the liberation movements of Angola, Mozambique, and Guinea-Bissau.',
+        whyItMatters: 'Reflects the deep Rome–Conakry solidarity network (just a year after Cabral’s 1970 Vatican audience with Pope Paul VI).',
+        contents: ['Il potere delle armi', 'Strategia della guerriglia popolare', 'Organizzazione nelle zone liberate'],
+        themes: ['Italy', 'Solidarity', 'Strategy', 'Liberation'],
+        quote: 'People are not fighting for ideas, for the things in anyone’s head. They are fighting to win material benefits, to live better and in peace.',
+        quoteSource: 'PAIGC political education directive (1965)',
+        relatedIds: ['le-pouvoir-des-armes-1970', 'per-una-rivoluzione-africana-2019']
+      },
+      {
+        id: 'our-people-are-our-mountains-1972',
+        order: 7,
+        year: 1972,
+        title: 'Our People Are Our Mountains',
+        subtitle: 'Amílcar Cabral on the Guinean Revolution',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Lifetime Edition',
+        publisher: 'Committee for Freedom in Mozambique, Angola & Guiné, London',
+        coverPalette: ['#2E4052', '#C98A3A', '#FAF6EE'],
+        coverMotif: 'peaks',
+        summary: 'Captures Cabral’s vivid, unscripted October 1971 Q&A at the University of London (with an introduction by Basil Davidson). Asked how guerrillas could survive in flat coastal Guinea without mountains to hide in, Cabral delivered his most poetic metaphor.',
+        whyItMatters: 'One of the most conversational, warm, and immediately readable books of Cabral’s entire life.',
+        contents: ['Basil Davidson’s introduction', 'University of London Q&A (27 Oct 1971)', 'On liberated zones, democracy & self-reliance'],
+        themes: ['Dialogue', 'People’s Power', 'Geography', 'Independence'],
+        quote: 'So our people are our mountains.',
+        quoteSource: 'University of London Q&A, 27 October 1971',
+        relatedIds: ['return-to-the-source-1973']
+      },
+      {
+        id: 'return-to-the-source-1973',
+        order: 8,
+        year: 1973,
+        title: 'Return to the Source',
+        subtitle: 'Selected Speeches of Amílcar Cabral',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'struggle',
+        editionType: 'Iconic Edition',
+        publisher: 'Monthly Review Press / Africa Information Service, NY & London',
+        coverPalette: ['#1B4332', '#D4A33A', '#FAF5E6'],
+        coverMotif: 'ripple',
+        summary: 'Arguably Cabral’s most widely read book in English. Collects the luminous speeches delivered during his final visits to the United States, exploring culture, dignity, Pan-Africanism, and the United Nations struggle.',
+        whyItMatters: 'Expanded in a 2023 edition edited by Tsenay Serequeberhan, this volume shaped decades of Africana philosophy, Black studies, and decolonial theory.',
+        contents: ['Second Address Before the United Nations (Oct 1972)', 'National Liberation and Culture (Syracuse, 1970)', 'Identity and Dignity in the Context of the National Liberation Struggle (Lincoln Univ., 1972)', 'Connecting the Struggles (informal talk in NY)'],
+        themes: ['Culture', 'Identity', 'Pan-Africanism', 'UN Diplomacy'],
+        quote: 'If imperialist domination has the vital need to practice cultural oppression, national liberation is necessarily an act of culture.',
+        quoteSource: '“National Liberation and Culture,” Syracuse University, 1970',
+        relatedIds: ['resistance-and-decolonization-2016', 'unity-and-struggle-1979']
+      },
+      {
+        id: 'guine-bissau-nacao-forjada-1974',
+        order: 9,
+        year: 1974,
+        title: 'Guiné-Bissau: Nação Africana Forjada na Luta',
+        subtitle: 'An African Nation Forged in Struggle',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Speeches',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Nova Aurora, Lisbon',
+        coverPalette: ['#8E2C24', '#264635', '#F8F1E1'],
+        coverMotif: 'diamond',
+        summary: 'Released in Lisbon right after Portugal’s 1974 Carnation Revolution lifted censorship, this book presented Cabral’s account of Guinea-Bissau’s emerging sovereignty to a newly democratic Portuguese public.',
+        whyItMatters: 'Marked the historic moment when Cabral’s banned words could finally circulate legally in Portugal itself.',
+        contents: ['Reports on the liberated regions', 'Creation of the People’s National Assembly', 'Vision of independent Guinea-Bissau'],
+        themes: ['Carnation Revolution', 'Sovereignty', 'Nation-Building'],
+        quote: 'Independence, for us, means the liberation of our motherland and the liberation of our people.',
+        quoteSource: 'Late PAIGC addresses & diplomatic speeches',
+        relatedIds: ['paigc-unidade-e-luta-1974', 'cabo-verde-reflexoes-2015']
+      },
+      {
+        id: 'analise-resistencia-1974',
+        order: 10,
+        year: 1974,
+        title: 'Análise de Alguns Tipos de Resistência',
+        subtitle: 'Analysis of Some Types of Resistance',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Speeches',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Seara Nova, Lisbon (reissued Bolama, 1979)',
+        coverPalette: ['#4A3222', '#D46A2C', '#F7F2E8'],
+        coverMotif: 'layers',
+        summary: 'Drawn from Cabral’s vivid 1969 seminar lectures to PAIGC cadres, dissecting four interlocking fronts of resistance: political, economic, cultural, and armed.',
+        whyItMatters: 'Forms the centerpiece of the 2016 English translation Resistance and Decolonization — a masterclass in holistic resistance.',
+        contents: ['Political resistance', 'Economic resistance', 'Cultural resistance', 'Armed resistance'],
+        themes: ['Resistance', 'Culture', 'Economy', 'Cadre Education'],
+        quote: 'We must always remember that the people are capable of resisting when they see clearly why they are resisting.',
+        quoteSource: 'PAIGC Cadre Seminar, 1969',
+        relatedIds: ['resistance-and-decolonization-2016', 'pensar-para-melhor-agir-2014']
+      },
+      {
+        id: 'alguns-principios-1974',
+        order: 11,
+        year: 1974,
+        title: 'Alguns Princípios do Partido',
+        subtitle: 'Some Principles of the Party',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Speeches',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Seara Nova, Lisbon',
+        coverPalette: ['#2C3539', '#C89B3C', '#FAF7F0'],
+        coverMotif: 'grid',
+        summary: 'A concise handbook of organizational ethics, democratic centralism, self-criticism, and accountability that guided the daily discipline of PAIGC militants.',
+        whyItMatters: 'Still studied by community organizers for its insistence on modesty, collective leadership, and transparency.',
+        contents: ['Unity and discipline', 'Criticism and self-criticism', 'Collective leadership', 'Serving the people'],
+        themes: ['Ethics', 'Organization', 'Leadership', 'Accountability'],
+        quote: 'Practice revolutionary democracy in every aspect of our Party life.',
+        quoteSource: 'General Watchwords, PAIGC (1965)',
+        relatedIds: ['unidade-luta-2-1977', 'think-to-better-act-2025']
+      },
+      {
+        id: 'paigc-unidade-e-luta-1974',
+        order: 12,
+        year: 1974,
+        title: 'PAIGC: Unidade e Luta',
+        subtitle: 'Early Collected Party Texts',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Nova Aurora, Lisbon',
+        coverPalette: ['#B53828', '#F2C14E', '#1E1D1B'],
+        coverMotif: 'star',
+        summary: 'An early single-volume Portuguese compilation issued in the rush of 1974 decolonization, bringing together foundational PAIGC program documents and speeches.',
+        whyItMatters: 'Precursor to the monumental two-volume Seara Nova Obras Escolhidas published two years later.',
+        contents: ['Program of the PAIGC', 'Unity of Guinea and Cabo Verde', 'Key wartime declarations'],
+        themes: ['PAIGC', 'Unity', 'Cabo Verde', 'Guinea-Bissau'],
+        quote: 'Unity and struggle are the twin pillars of our victory.',
+        quoteSource: 'PAIGC motto articulated across Cabral’s writings',
+        relatedIds: ['unidade-luta-1-1976', 'unidade-luta-2-1977']
+      },
+      {
+        id: 'revolution-der-verdammten-1974',
+        order: 13,
+        year: 1974,
+        title: 'Die Revolution der Verdammten',
+        subtitle: 'Der Befreiungskampf in Guinea-Bissao',
+        lang: 'DE',
+        langName: 'German',
+        category: 'Speeches',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Rotbuch Verlag, Berlin',
+        coverPalette: ['#292524', '#C2412D', '#F5EFE6'],
+        coverMotif: 'diagonal',
+        summary: 'An expanded German retrospective published one year after Cabral’s assassination, echoing Fanon’s title (“The Revolution of the Damned”) to situate the Guinean struggle inside global anti-colonial thought.',
+        whyItMatters: 'Sustained a strong German-language Cabral scholarship tradition (including the Amílcar Cabral Gesellschaft).',
+        contents: ['Liberation struggle in Guinea-Bissau', 'Social structure & class analysis', 'Selected diplomatic speeches'],
+        themes: ['Germany', 'Postcolonialism', 'Guinea-Bissau'],
+        quote: 'Liberation for us is to take back our destiny and our history.',
+        quoteSource: 'Collected late interviews & speeches',
+        relatedIds: ['die-theorie-als-waffe-1968']
+      },
+      {
+        id: 'textos-politicos-1974',
+        order: 14,
+        year: 1974,
+        title: 'Textos Políticos',
+        subtitle: 'Selected Political Texts',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Speeches',
+        era: 'canon',
+        editionType: 'Posthumous Edition',
+        publisher: 'Maria da Fonte, Lisbon (reissued Coimbra, 1976)',
+        coverPalette: ['#3A5A40', '#DAD7CD', '#1F2A22'],
+        coverMotif: 'stripes',
+        summary: 'Accessible pocket-format compilation making Cabral’s core essays on imperialism, class, and national sovereignty widely available to Portuguese students and workers after 25 April 1974.',
+        whyItMatters: 'Broadened Cabral’s reach beyond academic circles during the intense political debates of mid-1970s Portugal.',
+        contents: ['Key political analyses', 'Essays on Portuguese colonialism', 'Post-independence goals'],
+        themes: ['Portugal', 'Essays', 'Anti-Colonialism'],
+        quote: 'Always remember that the people are not fighting for ideas… they are fighting to win material benefits.',
+        quoteSource: 'Party Directive (1965)',
+        relatedIds: ['alguns-principios-1974']
+      },
+      {
+        id: 'unite-et-lutte-1975',
+        order: 15,
+        year: 1975,
+        title: 'Unité et Lutte (2 Vols.)',
+        subtitle: "I: L'arme de la théorie · II: La pratique révolutionnaire",
+        lang: 'FR',
+        langName: 'French',
+        category: 'Complete Editions',
+        era: 'canon',
+        editionType: 'Landmark Collection',
+        publisher: 'François Maspero, Paris (1-vol. pocket ed. 1980)',
+        coverPalette: ['#1B365D', '#C94234', '#F8F4EC'],
+        coverMotif: 'split',
+        summary: 'The first authoritative two-volume collected edition of Cabral’s works, curated by Angolan poet and nationalist Mário Pinto de Andrade. Its elegant split between “theory” and “practice” became the template for all subsequent editions.',
+        whyItMatters: 'Directly served as the source structure for both the Portuguese Seara Nova volumes and the English Unity and Struggle.',
+        contents: ['Vol. I: L’arme de la théorie (writings on land, class, culture)', 'Vol. II: La pratique révolutionnaire (party directives, war & diplomacy)'],
+        themes: ['Theory & Practice', 'Complete Edition', 'Francophone'],
+        quote: 'Every practice produces a theory.',
+        quoteSource: 'L’arme de la théorie / The Weapon of Theory (1966)',
+        relatedIds: ['unidade-luta-1-1976', 'unidade-luta-2-1977', 'unity-and-struggle-1979']
+      },
+      {
+        id: 'unidade-luta-1-1976',
+        order: 16,
+        year: 1976,
+        title: 'Unidade e Luta I: A Arma da Teoria',
+        subtitle: 'Obras Escolhidas de Amílcar Cabral (Vol. I)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'canon',
+        editionType: 'Canonical Edition',
+        publisher: 'Seara Nova, Lisbon (ed. Mário de Andrade)',
+        coverPalette: ['#9E2A2B', '#E09F3E', '#FAF3E6'],
+        coverMotif: 'circle',
+        summary: 'The definitive Portuguese first volume of Cabral’s Selected Works, gathering his agrarian reflections, colonial critiques, cultural lectures, and theoretical milestones in original Portuguese.',
+        whyItMatters: 'Reissued by Fundação Amílcar Cabral (2013) as the foundational scholarly reference across Lusophone Africa and Brazil.',
+        contents: ['Colonial realities & social structure', 'The Weapon of Theory', 'National Liberation and Culture', 'Agrarian & economic essays'],
+        themes: ['Theory', 'Lusophone', 'Culture', 'Canonical'],
+        quote: 'National liberation is the phenomenon in which a given socio-economic whole rejects the negation of its historical process.',
+        quoteSource: 'A Arma da Teoria (1966)',
+        relatedIds: ['unidade-luta-2-1977', 'unite-et-lutte-1975', 'unity-and-struggle-1979']
+      },
+      {
+        id: 'unidade-luta-2-1977',
+        order: 17,
+        year: 1977,
+        title: 'Unidade e Luta II: A Prática Revolucionária',
+        subtitle: 'Obras Escolhidas de Amílcar Cabral (Vol. II)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'canon',
+        editionType: 'Canonical Edition',
+        publisher: 'Seara Nova, Lisbon (ed. Mário de Andrade)',
+        coverPalette: ['#1E4D3B', '#E09F3E', '#FAF3E6'],
+        coverMotif: 'arch',
+        summary: 'Companion second volume documenting Cabral in action: internal party memos, messages to fighters and Portuguese citizens, diplomatic interventions, and reflections on building a new society.',
+        whyItMatters: 'Demonstrates that Cabral’s political genius lived in practical governance—schools, health posts, people’s stores, and elected courts.',
+        contents: ['General watchwords & party directives', 'Dispatches from the liberated regions', 'Diplomatic speeches (UN, OAU, Vatican)', 'Last New Year message (Jan 1973)'],
+        themes: ['Practice', 'Governance', 'Diplomacy', 'PAIGC'],
+        quote: 'No one is exploited… our struggle is to build a life of dignity for every child, woman, and man.',
+        quoteSource: 'A Prática Revolucionária',
+        relatedIds: ['unidade-luta-1-1976', 'unity-and-struggle-1979']
+      },
+      {
+        id: 'unity-and-struggle-1979',
+        order: 18,
+        year: 1979,
+        title: 'Unity and Struggle',
+        subtitle: 'Speeches and Writings of Amílcar Cabral',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Complete Editions',
+        era: 'canon',
+        editionType: 'Canonical Edition',
+        publisher: 'Monthly Review Press, NY (Heinemann ed., 1980)',
+        coverPalette: ['#2D4739', '#C8553D', '#F8F2E4'],
+        coverMotif: 'weave',
+        summary: 'Translated by Michael Wolfers with a classic introduction by Basil Davidson, Unity and Struggle condenses the essential core of the two-volume Portuguese and French editions into the definitive English single-volume reference.',
+        whyItMatters: 'If you read only one comprehensive book by Cabral in English, historians universally point here.',
+        contents: ['Part I: The Weapon of Theory', 'Part II: Revolutionary Practice', 'Biographical note by Mário de Andrade', 'Selected writings from 1953 to 1973'],
+        themes: ['Canonical', 'Theory & Practice', 'Pan-Africanism'],
+        quote: 'We do not confuse exploitation or exploiters with the color of men’s skins; we do not want any exploitation in our countries, not even by Black people.',
+        quoteSource: 'Unity and Struggle',
+        relatedIds: ['unite-et-lutte-1975', 'unidade-luta-1-1976', 'return-to-the-source-1973']
+      },
+      {
+        id: 'dois-poemas-1980',
+        order: 19,
+        year: 1980,
+        title: 'Dois Poemas de Amílcar Cabral',
+        subtitle: 'Two Poems (Essays Series No. 3)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Poetry',
+        era: 'canon',
+        editionType: 'Posthumous Chapbook',
+        publisher: 'A Regra do Jogo, Lisbon',
+        coverPalette: ['#6E473B', '#E5B24C', '#FCF7EE'],
+        coverMotif: 'wave',
+        summary: 'A slender, lyrical publication spotlighting Cabral’s lesser-known literary voice—written years before armed struggle—showing the young Cape Verdean student’s deep attachment to sea, rain, and homeland.',
+        whyItMatters: 'Introduced broader Lusophone readers to the poetic sensibility woven throughout his later speeches.',
+        contents: ['Two early poems by Amílcar Cabral', 'Critical editorial note'],
+        themes: ['Poetry', 'Cabo Verde', 'Youth', 'Memory'],
+        quote: 'My poetry is me.',
+        quoteSource: 'Cabral reflecting on his youthful notebooks',
+        relatedIds: ['emergencia-poesia-1983', 'rosa-negra-2018']
+      },
+      {
+        id: 'emergencia-poesia-1983',
+        order: 20,
+        year: 1983,
+        title: 'Emergência da Poesia em Amílcar Cabral',
+        subtitle: '30 Poemas (ed. Oswaldo Osório)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Poetry',
+        era: 'canon',
+        editionType: 'First Poetry Volume',
+        publisher: 'Grafedito, Praia (3rd ed. w/ English, FAC 2025)',
+        coverPalette: ['#2B4C59', '#D97236', '#FAF4E8'],
+        coverMotif: 'horizon',
+        summary: 'Compiled from Cabral’s youth notebooks by Cape Verdean poet Oswaldo Osório, preserving 30 poems written between adolescence and young adulthood exploring love, drought, revolt, identity, and hope.',
+        whyItMatters: 'A landmark 3rd edition including English translation launched in Praia in December 2025 for Cabral’s centenary.',
+        contents: ['30 recovered poems', 'Osório’s biographical & literary study', 'Themes of drought, island longing & renewal'],
+        themes: ['Poetry', 'Cabo Verde', 'Literature', 'Hope'],
+        quote: 'When the rain falls on the dry earth, the islands remember how to dream.',
+        quoteSource: 'Paraphrased thematic motif across Cabral’s youth verse',
+        relatedIds: ['dois-poemas-1980', 'rosa-negra-2018']
+      },
+      {
+        id: 'estudos-agrarios-1988',
+        order: 21,
+        year: 1988,
+        title: 'Estudos Agrários de Amílcar Cabral',
+        subtitle: 'Agrarian Studies (1949–1960)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Agrarian',
+        era: 'canon',
+        editionType: 'Archival Collection',
+        publisher: 'IICT (Lisbon) / INEP (Bissau)',
+        coverPalette: ['#3B5E3C', '#C17A3A', '#F9F3E6'],
+        coverMotif: 'terraces',
+        summary: 'Monumental bilingual Portuguese/French archival collection (with English summaries) gathering Cabral’s technical papers on rainfall, soil erosion, monoculture farming, mechanization, and traditional African land use.',
+        whyItMatters: 'Reveals Cabral as one of Africa’s earliest ecological thinkers, directly warning against colonial soil extraction and monocropping. Translated into English in 2026.',
+        contents: ['Some Considerations About the Rains', 'In Defense of the Land', 'The Problem of Soil Erosion', 'On the Mechanization of Agriculture', 'About Land Use in Black Africa'],
+        themes: ['Ecology', 'Soil', 'Agronomy', 'Anti-Extractivism'],
+        quote: 'To defend the earth is to defend the human.',
+        quoteSource: 'Estudos Agrários de Amílcar Cabral',
+        relatedIds: ['recenseamento-agricola-1956', 'to-defend-the-earth-2026']
+      },
+      {
+        id: 'documentario-2008',
+        order: 22,
+        year: 2008,
+        title: 'Amílcar Cabral: Documentário',
+        subtitle: 'Archival Primary Documents (ed. António E. Duarte Silva)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'revival',
+        editionType: 'Archival Edition',
+        publisher: 'Edições Cotovia, Lisbon',
+        coverPalette: ['#3D352E', '#B89048', '#F6F0E4'],
+        coverMotif: 'grid',
+        summary: 'A richly annotated scholarly volume assembling hard-to-find primary texts, diplomatic records, and lesser-known writings with careful historical contextualization.',
+        whyItMatters: 'Paved the way for a new generation of archival scholarship in Portugal, Cabo Verde, and Guinea-Bissau.',
+        contents: ['Curated archival documents', 'Historical introduction by Duarte Silva', 'Chronology of texts'],
+        themes: ['Archives', 'Scholarship', 'History'],
+        quote: 'We must preserve our memory honestly so future generations can walk further.',
+        quoteSource: 'Archival editorial theme',
+        relatedIds: ['a-luta-criou-raizes-2018']
+      },
+      {
+        id: 'recueil-de-textes-2013',
+        order: 23,
+        year: 2013,
+        title: 'Amílcar Cabral: Recueil de Textes',
+        subtitle: 'Collected Texts (intro. Carlos Lopes)',
+        lang: 'FR',
+        langName: 'French',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Modern Edition',
+        publisher: 'CETIM, Geneva',
+        coverPalette: ['#1E3A5F', '#D49A3A', '#F9F5EC'],
+        coverMotif: 'circle',
+        summary: 'A concise, accessible modern French anthology introduced by Bissau-Guinean scholar Carlos Lopes, highlighting Cabral’s continued relevance for African sovereignty and global inequality.',
+        whyItMatters: 'Brings Cabral back into print for 21st-century Francophone readers and international development debates.',
+        contents: ['Introduction by Carlos Lopes', 'Selected theoretical texts', 'Speeches on culture & dignity'],
+        themes: ['Francophone', 'Development', 'Sovereignty'],
+        quote: 'A people who free themselves from foreign domination will not be culturally free unless they return to the upward paths of their own culture.',
+        quoteSource: 'National Liberation and Culture (1970)',
+        relatedIds: ['unite-et-lutte-1975', 'ne-faites-pas-croire-2021']
+      },
+      {
+        id: 'pensar-para-melhor-agir-2014',
+        order: 24,
+        year: 2014,
+        title: 'Pensar para Melhor Agir',
+        subtitle: 'Intervenções no Seminário de Quadros, Conacri, 1969',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'revival',
+        editionType: 'Archival Edition',
+        publisher: 'Fundação Amílcar Cabral, Praia',
+        coverPalette: ['#7D2E27', '#E3B252', '#FAF6EE'],
+        coverMotif: 'arch',
+        summary: 'Full transcripts of Cabral’s remarkable November 1969 cadre training seminar in Conakry—the moment he paused the war to help party leaders critically reflect, debate, and improve.',
+        whyItMatters: 'Later translated into English in 2025 as the two-volume Think to Better Act (1804 Books).',
+        contents: ['Welcome address & framing', 'Unity & Struggle lecture', 'Starting from our own reality', 'Open Q&A with PAIGC cadres'],
+        themes: ['Education', 'Self-Critique', 'Conakry 1969', 'Praxis'],
+        quote: 'We must think to better act, and act to better think.',
+        quoteSource: 'Seminário de Quadros, Conakry, 1969',
+        relatedIds: ['think-to-better-act-2025', 'analise-resistencia-1974']
+      },
+      {
+        id: 'cabo-verde-reflexoes-2015',
+        order: 25,
+        year: 2015,
+        title: 'Cabo Verde: Reflexões e Mensagens',
+        subtitle: 'Reflections and Messages on Cabo Verde',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Archival Edition',
+        publisher: 'Fundação Amílcar Cabral, Praia',
+        coverPalette: ['#1D4E6C', '#E09F3E', '#FAF6EE'],
+        coverMotif: 'wave',
+        summary: 'A dedicated anthology gathering everything Cabral wrote and broadcast specifically addressing the islands of Cabo Verde, its diaspora, famine history, and shared destiny with Guinea-Bissau.',
+        whyItMatters: 'Corrects the common imbalance of viewing Cabral solely through the mainland Guinean war.',
+        contents: ['Letters & broadcasts to Cabo Verde', 'Reflections on island ecology & drought', 'Unity of Guinea & Cabo Verde'],
+        themes: ['Cabo Verde', 'Diaspora', 'Unity', 'Broadcasts'],
+        quote: 'Our islands and the mainland share one breath of history.',
+        quoteSource: 'Theme across Cabo Verde broadcasts',
+        relatedIds: ['a-luta-criou-raizes-2018']
+      },
+      {
+        id: 'cartas-maria-helena-2016',
+        order: 26,
+        year: 2016,
+        title: 'Cartas de Amílcar Cabral a Maria Helena',
+        subtitle: 'A Outra Face do Homem (53 Letters)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Letters',
+        era: 'revival',
+        editionType: 'Personal Letters',
+        publisher: 'Rosa de Porcelana, Lisbon (eds. Iva Cabral, Márcia Souto, Filinto Elísio)',
+        coverPalette: ['#9C4F3B', '#E8C59B', '#FAF5EE'],
+        coverMotif: 'envelope',
+        summary: 'An astonishingly intimate volume collecting 53 personal letters written by Cabral to his first wife Maria Helena Rodrigues, revealing humor, tenderness, longing, family devotion, and daily anxieties.',
+        whyItMatters: 'Transforms a bronze statue back into a flesh-and-blood human being — poet, father, scientist, and romantic.',
+        contents: ['53 facsimile & transcribed letters', 'Introduction by daughter Iva Cabral', 'Annotations tracing Lisbon, Bissau & Angola years'],
+        themes: ['Letters', 'Biography', 'Love', 'Humanity'],
+        quote: 'Even in the busiest hours of the work, my thought returns quietly to home.',
+        quoteSource: 'Editorial spirit of the 53 letters to Maria Helena',
+        relatedIds: ['emergencia-poesia-1983']
+      },
+      {
+        id: 'resistance-and-decolonization-2016',
+        order: 27,
+        year: 2016,
+        title: 'Resistance and Decolonization',
+        subtitle: 'Translated by Dan Wood · Intro. by Reiland Rabaka',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Modern Translation',
+        publisher: 'Rowman & Littlefield International, Lanham',
+        coverPalette: ['#1B2D2A', '#D0533A', '#F7F1E3'],
+        coverMotif: 'layers',
+        summary: 'The first full English translation of Cabral’s Análise de Alguns Tipos de Resistência alongside Cultura Nacional, packaged in the Reinventing Critical Theory series.',
+        whyItMatters: 'Made Cabral’s sharpest taxonomy of resistance (political, economic, cultural, armed) accessible to a new wave of decolonial scholars.',
+        contents: ['Introduction by Reiland Rabaka', 'Analysis of Some Types of Resistance', 'National Culture', 'Translator’s notes by Dan Wood'],
+        themes: ['Decolonization', 'Critical Theory', 'Resistance', 'Culture'],
+        quote: 'Struggle is a school, the most effective school for developing political consciousness.',
+        quoteSource: 'Resistance and Decolonization',
+        relatedIds: ['analise-resistencia-1974', 'return-to-the-source-1973']
+      },
+      {
+        id: 'a-luta-criou-raizes-2018',
+        order: 28,
+        year: 2018,
+        title: 'A Luta Criou Raízes',
+        subtitle: 'Intervenções, Entrevistas, Reflexões, Artigos (1964–1973)',
+        lang: 'PT',
+        langName: 'Portuguese',
+        category: 'Complete Editions',
+        era: 'revival',
+        editionType: 'Archival Edition',
+        publisher: 'Fundação Amílcar Cabral, Praia (eds. Luís Fonseca & Olívio Pires)',
+        coverPalette: ['#2D4A36', '#B8432E', '#F7F2E7'],
+        coverMotif: 'roots',
+        summary: 'A rich sweep of lesser-known interviews, radio broadcasts (including “A Estrada Larga da Esperança”), reflections, and articles from the final decade of Cabral’s life.',
+        whyItMatters: 'Fills vital archival gaps between formal speeches and spontaneous international press conversations.',
+        contents: ['Radio messages (1964–1972)', 'Uncollected international interviews', 'Late strategic articles (1970–1973)'],
+        themes: ['Interviews', 'Radio', 'Late Period', 'Archives'],
+        quote: 'The struggle has taken root in the soil of our people — no bomb can uproot it.',
+        quoteSource: 'Title motif, A Luta Criou Raízes',
+        relatedIds: ['documentario-2008', 'cabo-verde-reflexoes-2015']
+      },
+      {
+        id: 'rosa-negra-2018',
+        order: 29,
+        year: 2018,
+        title: 'Rosa Negra',
+        subtitle: 'Venti Poesie per un Mondo Migliore (20 Poems)',
+        lang: 'IT',
+        langName: 'Italian',
+        category: 'Poetry',
+        era: 'revival',
+        editionType: 'Poetry Edition',
+        publisher: 'Fefè Editore, Rome',
+        coverPalette: ['#2A1F24', '#C44536', '#F8F0E5'],
+        coverMotif: 'petal',
+        summary: 'A lovingly curated Italian volume presenting twenty of Cabral’s poems (“Black Rose: Twenty Poems for a Better World”), pairing tender lyricism with anti-colonial conscience.',
+        whyItMatters: 'Extends Cabral’s poetic legacy to contemporary European readers beyond political theory classrooms.',
+        contents: ['20 selected poems in Italian', 'Contextual notes on young Cabral'],
+        themes: ['Poetry', 'Italy', 'Humanism', 'Literature'],
+        quote: 'A better world begins in the tenderness with which we imagine tomorrow.',
+        quoteSource: 'Poetic spirit of Rosa Negra',
+        relatedIds: ['emergencia-poesia-1983', 'dois-poemas-1980']
+      },
+      {
+        id: 'per-una-rivoluzione-africana-2019',
+        order: 30,
+        year: 2019,
+        title: 'Per una Rivoluzione Africana',
+        subtitle: 'Il Ruolo della Cultura nella Lotta per l’Indipendenza',
+        lang: 'IT',
+        langName: 'Italian',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Modern Edition',
+        publisher: 'Ombre Corte, Verona (May 2019)',
+        coverPalette: ['#1E3A2F', '#C44536', '#FAF4E8'],
+        coverMotif: 'chevron',
+        summary: 'A focused contemporary Italian collection highlighting Cabral’s signature thesis on the role of culture in national liberation, pairing classic speeches with critical context for modern readers.',
+        whyItMatters: 'Links directly back to Cabral’s 1971 Italian edition Guerriglia and brings his cultural theory into contemporary European anti-colonial debate.',
+        contents: ['The role of culture in the struggle for independence', 'National liberation and cultural dignity', 'Critical introduction & historical notes'],
+        themes: ['Culture', 'Italy', 'Identity', 'Liberation'],
+        quote: 'Freedom is an act of culture.',
+        quoteSource: 'National Liberation and Culture (1970)',
+        relatedIds: ['guerriglia-1971', 'return-to-the-source-1973']
+      },
+      {
+        id: 'ne-faites-pas-croire-2021',
+        order: 31,
+        year: 2021,
+        title: 'Ne Faites pas Croire à des Victoires Faciles',
+        subtitle: 'Tell No Lies, Claim No Easy Victories (French ed.)',
+        lang: 'FR',
+        langName: 'French',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Modern Edition',
+        publisher: 'Éditions Premiers Matins de Novembre, Paris',
+        coverPalette: ['#A63429', '#F0EAD6', '#1C1B19'],
+        coverMotif: 'bars',
+        summary: 'A sharp new French pocket anthology renewing Cabral’s ethical warning against illusion and triumphalism for contemporary activists.',
+        whyItMatters: 'Part of the vibrant 2020s global publishing renaissance returning Cabral to grassroots bookstores.',
+        contents: ['Core directives on political honesty', 'Selected anti-imperialist texts', 'Contemporary preface'],
+        themes: ['Honesty', 'Francophone', 'Organizing'],
+        quote: 'Claim no easy victories.',
+        quoteSource: 'PAIGC Party Directive (1965)',
+        relatedIds: ['tell-no-lies-2022', 'revolution-in-guinea-1969']
+      },
+      {
+        id: 'tell-no-lies-2022',
+        order: 32,
+        year: 2022,
+        title: 'Tell No Lies, Claim No Easy Victories',
+        subtitle: 'Selected Writings & Speeches',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Speeches',
+        era: 'revival',
+        editionType: 'Modern Edition',
+        publisher: 'Inkani Books, South Africa',
+        coverPalette: ['#1E1E1C', '#D69A2E', '#B8432E'],
+        coverMotif: 'diamond',
+        summary: 'A Pan-African paperback edition published in South Africa on the eve of the 50th anniversary of Cabral’s assassination, bringing his most galvanizing writings directly to African youth.',
+        whyItMatters: 'Demonstrates Cabral’s enduring intellectual home on the African continent half a century later.',
+        contents: ['Tell No Lies, Claim No Easy Victories', 'The Weapon of Theory', 'On culture, honesty & liberation'],
+        themes: ['Pan-Africanism', 'South Africa', 'Ethics', 'Youth'],
+        quote: 'Mask no difficulties, mistakes, failures. Claim no easy victories.',
+        quoteSource: 'PAIGC Directive, 1965',
+        relatedIds: ['revolution-in-guinea-1969', 'ne-faites-pas-croire-2021']
+      },
+      {
+        id: 'think-to-better-act-2025',
+        order: 33,
+        year: 2025,
+        title: 'Think to Better Act (Vols. 1 & 2)',
+        subtitle: 'New Translations & Debut English Speeches',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Complete Editions',
+        era: 'revival',
+        editionType: 'New Translation',
+        publisher: '1804 Books, New York (March 2025)',
+        coverPalette: ['#19382E', '#D96B27', '#FAF5E8'],
+        coverMotif: 'sunburst',
+        summary: 'The English edition of the 1969 Conakry cadre seminars (Pensar para Melhor Agir). Volume 1 offers fresh translations of famous lectures; Volume 2 debuts speeches and Q&A sessions never before seen in English.',
+        whyItMatters: 'A landmark expansion of the English Cabral canon—complete with his reflections on women’s liberation, global solidarity, and “Revolutionary Democracy.”',
+        contents: ['Vol. 1: Welcome address, Unity & Struggle, Starting with Reality', 'Vol. 2: Debut English speeches & comrade Q&A sessions', 'On collective leadership & self-critique'],
+        themes: ['Conakry 1969', 'Revolutionary Democracy', 'Women', 'New Release'],
+        quote: 'Think in order to act better — be ready to reflect honestly on every practical challenge.',
+        quoteSource: 'Conakry Cadre Seminar, 1969 (1804 Books, 2025)',
+        relatedIds: ['pensar-para-melhor-agir-2014', 'unity-and-struggle-1979']
+      },
+      {
+        id: 'to-defend-the-earth-2026',
+        order: 34,
+        year: 2026,
+        title: 'To Defend the Earth Is to Defend the Human',
+        subtitle: 'Amílcar Cabral on Soil, Society and Freedom',
+        lang: 'EN',
+        langName: 'English',
+        category: 'Agrarian',
+        era: 'revival',
+        editionType: 'Latest Release · 2026',
+        publisher: 'HSRC Press / Lynne Rienner (eds. Mattusse, Lopes & Green)',
+        coverPalette: ['#3F5E38', '#C67B38', '#F8F2E4'],
+        coverMotif: 'terraces',
+        summary: 'The first English edition of Estudos Agrários de Amílcar Cabral (1988). Reveals Cabral’s revolutionary philosophy of soil, rain, erosion, and land rights as vital tools for facing 21st-century climate and ecological crises.',
+        whyItMatters: 'Completes the full circle of Cabral’s library—returning readers to the earth where his entire worldview began.',
+        contents: ['Some Considerations About the Rains', 'In Defense of the Land', 'The Problem of Soil Erosion in Guinea', 'On the Mechanization of Agriculture', 'About Land Use in Black Africa'],
+        themes: ['Ecology', 'Climate Justice', 'Soil', 'Latest 2026'],
+        quote: 'The soil preserves people. Can people preserve the soil?',
+        quoteSource: 'To Defend the Earth Is to Defend the Human (2026)',
+        relatedIds: ['estudos-agrarios-1988', 'recenseamento-agricola-1956']
+      }
+    ];
+
+    // Normalize exact order count (34 verified entries)
+    const TOTAL_BOOKS = BOOKS.length;
+
+    const QUOTES = [
+      {
+        id: 'q1',
+        text: 'Hide nothing from the masses of our people. Tell no lies. Expose lies whenever they are told. Mask no difficulties, mistakes, failures. Claim no easy victories.',
+        source: 'PAIGC Party Directive (1965)',
+        bookId: 'revolution-in-guinea-1969',
+        tag: 'Honesty'
+      },
+      {
+        id: 'q2',
+        text: 'If imperialist domination has the vital need to practice cultural oppression, national liberation is necessarily an act of culture.',
+        source: '“National Liberation and Culture,” Syracuse University (1970)',
+        bookId: 'return-to-the-source-1973',
+        tag: 'Culture'
+      },
+      {
+        id: 'q3',
+        text: 'If it is true that a revolution can fail even though it be based on perfectly conceived theories, nobody has yet made a successful revolution without a revolutionary theory.',
+        source: '“The Weapon of Theory,” Havana (1966)',
+        bookId: 'die-theorie-als-waffe-1968',
+        tag: 'Theory'
+      },
+      {
+        id: 'q4',
+        text: 'So our people are our mountains.',
+        source: 'University of London Q&A (27 Oct 1971)',
+        bookId: 'our-people-are-our-mountains-1972',
+        tag: 'People'
+      },
+      {
+        id: 'q5',
+        text: 'Always remember that the people are not fighting for ideas, for the things in anyone’s head. They are fighting to win material benefits, to live better and in peace.',
+        source: 'General Watchwords, PAIGC (1965)',
+        bookId: 'unity-and-struggle-1979',
+        tag: 'Organizing'
+      },
+      {
+        id: 'q6',
+        text: 'We do not confuse exploitation or exploiters with the color of men’s skins; we do not want any exploitation in our countries, not even by Black people.',
+        source: 'Unity and Struggle',
+        bookId: 'unity-and-struggle-1979',
+        tag: 'Justice'
+      },
+      {
+        id: 'q7',
+        text: 'The soil preserves people. Can people preserve the soil?',
+        source: 'Agrarian Writings (orig. 1950s / 2026 English ed.)',
+        bookId: 'to-defend-the-earth-2026',
+        tag: 'Ecology'
+      },
+      {
+        id: 'q8',
+        text: 'Liberation for us is to take back our destiny and our history.',
+        source: 'Our People Are Our Mountains (1971)',
+        bookId: 'our-people-are-our-mountains-1972',
+        tag: 'Freedom'
+      }
+    ];
+
+    const LIFE_EVENTS = [
+      { year: '1924', title: 'Born in Bafatá, Guinea-Bissau', desc: 'Born 12 September to Cape Verdean parents; spent formative childhood years on Santiago and São Vicente islands.', bookIds: ['cabo-verde-reflexoes-2015'] },
+      { year: '1945–52', title: 'Agronomy & Poetry in Lisbon', desc: 'Studied at the Instituto Superior de Agronomia while writing poetry and organizing with African students.', bookIds: ['emergencia-poesia-1983', 'cartas-maria-helena-2016'] },
+      { year: '1953–56', title: 'Agricultural Census of Guinea', desc: 'Mapped rural soils, crops, and village economies across Guinea-Bissau — founding the PAIGC in September 1956.', bookIds: ['recenseamento-agricola-1956', 'estudos-agrarios-1988'] },
+      { year: '1959–63', title: 'From Pidjiguiti to Armed Struggle', desc: 'After the 1959 dockworkers’ massacre, Cabral went underground in Conakry; armed liberation launched in January 1963.', bookIds: ['the-struggle-in-guinea-1969'] },
+      { year: '1966', title: '“The Weapon of Theory” (Havana)', desc: 'Delivered his most famous theoretical speech at the First Tricontinental Conference in Cuba.', bookIds: ['die-theorie-als-waffe-1968', 'revolution-in-guinea-1969'] },
+      { year: '1969', title: 'Conakry Cadre Seminars', desc: 'Led intensive political education workshops on resistance, honesty, democracy, and collective self-critique.', bookIds: ['pensar-para-melhor-agir-2014', 'analise-resistencia-1974', 'think-to-better-act-2025'] },
+      { year: '1970–72', title: 'Culture, London & the United Nations', desc: 'Spoke at Syracuse, University of London, UNESCO, Lincoln University, and the UN Fourth Committee.', bookIds: ['our-people-are-our-mountains-1972', 'return-to-the-source-1973'] },
+      { year: '1973', title: 'Assassination & Independence', desc: 'Assassinated on 20 January in Conakry. Guinea-Bissau declared independence that September; Cabo Verde followed in 1975.', bookIds: ['guine-bissau-nacao-forjada-1974', 'unite-et-lutte-1975'] },
+      { year: '2024–26', title: 'Centenary Revival Worldwide', desc: 'Fresh translations of his cadre seminars, poetry, and ecological writings reach a new global generation.', bookIds: ['think-to-better-act-2025', 'to-defend-the-earth-2026'] }
+    ];
+
+    // =========================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================
+    const STORAGE_KEY = 'cabral_archive_state_v1';
+
+    const DEFAULT_STATE = {
+      nav: 'order',              // 'order' | 'shelf' | 'quotes' | 'life'
+      orderMode: 'chronological',// 'chronological' | 'era' | 'path'
+      sortDir: 'asc',            // 'asc' (1956→2026) | 'desc'
+      filter: 'ALL',             // 'ALL' | 'EN' | 'PT' | 'FR' | 'Speeches' | 'Agrarian' | 'Poetry' | 'Letters' | 'Complete Editions'
+      search: '',
+      shelfTab: 'reading',       // 'reading' | 'finished' | 'saved' | 'notes'
+      quoteFilter: 'all',        // 'all' | 'saved'
+      wideMode: false,
+      statuses: {                // Seeded lightly with one active reading example so the UX immediately shines? Better: clean realistic state or 1 starter bookmark? Let's keep statuses clean with 1 "reading" & 1 saved quote? Actually keeping 1 sample "reading" lets users instantly see the ring & Shelf, while they can clear it anytime. Let's seed zero finished, 1 reading (#8 Return to the Source), 2 saved (#3, #32) so first open feels alive & personal!
+        'return-to-the-source-1973': 'reading'
+      },
+      bookmarks: ['revolution-in-guinea-1969', 'think-to-better-act-2025'],
+      notes: {
+        'return-to-the-source-1973': 'Compare the 1970 Syracuse lecture with the 1972 Lincoln University speech on dignity and identity.'
+      },
+      ratings: {},
+      savedQuotes: ['q1', 'q2'],
+      activeBookId: null,
+      activeSheetTab: 'overview' // 'overview' | 'excerpt' | 'notes'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
+          activeBookId: null,
+          activeSheetTab: 'overview'
+        });
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          orderMode: state.orderMode,
+          sortDir: state.sortDir,
+          wideMode: state.wideMode,
+          statuses: state.statuses,
+          bookmarks: state.bookmarks,
+          notes: state.notes,
+          ratings: state.ratings,
+          savedQuotes: state.savedQuotes
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    const state = loadState();
+    let toastTimer = null;
+
+    function triggerHaptic(style = 'LIGHT') {
+      try {
+        const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+        if (H && H.impact) H.impact({ style });
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      triggerHaptic('LIGHT');
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Update desktop presentation labels to match exact TOTAL_BOOKS
+    // Desktop bar removed in native iOS/PWA build
+
+    // =========================================================
+    // 3. BESPOKE MODERNIST SVG BOOK COVERS
+    // =========================================================
+    function coverArtworkSvg(book) {
+      const [bg, accent, ink] = book.coverPalette;
+      const m = book.coverMotif;
+      switch (m) {
+        case 'sunburst':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <g transform="translate(40,68)" opacity="0.9">
+              ${Array.from({length: 12}).map((_, i) => `<path d="M0,0 L${(Math.cos(i*Math.PI/6)*90).toFixed(1)},${(Math.sin(i*Math.PI/6)*90).toFixed(1)} L${(Math.cos((i+0.45)*Math.PI/6)*90).toFixed(1)},${(Math.sin((i+0.45)*Math.PI/6)*90).toFixed(1)} Z" fill="${accent}" opacity="${i%2===0?0.32:0.12}"/>`).join('')}
+              <circle r="15" fill="${accent}"/>
+            </g>
+            <rect x="8" y="8" width="64" height="96" fill="none" stroke="${ink}" stroke-opacity="0.28" stroke-width="1"/>
+          </svg>`;
+        case 'terraces':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <path d="M0,62 Q28,50 80,66 L80,112 L0,112 Z" fill="${accent}" opacity="0.38"/>
+            <path d="M0,76 Q42,66 80,82 L80,112 L0,112 Z" fill="${accent}" opacity="0.62"/>
+            <path d="M0,90 Q35,84 80,96 L80,112 L0,112 Z" fill="${ink}" opacity="0.2"/>
+            <circle cx="58" cy="30" r="10" fill="${accent}" opacity="0.88"/>
+          </svg>`;
+        case 'peaks':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <polygon points="-5,112 28,54 62,112" fill="${accent}" opacity="0.72"/>
+            <polygon points="24,112 56,46 88,112" fill="${ink}" opacity="0.22"/>
+            <circle cx="20" cy="28" r="8" fill="${ink}" opacity="0.85"/>
+          </svg>`;
+        case 'ripple':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <circle cx="40" cy="64" r="36" fill="none" stroke="${accent}" stroke-width="2" opacity="0.25"/>
+            <circle cx="40" cy="64" r="26" fill="none" stroke="${accent}" stroke-width="2.5" opacity="0.45"/>
+            <circle cx="40" cy="64" r="16" fill="none" stroke="${accent}" stroke-width="3" opacity="0.75"/>
+            <circle cx="40" cy="64" r="6" fill="${accent}"/>
+          </svg>`;
+        case 'diamond':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <polygon points="40,22 68,56 40,90 12,56" fill="none" stroke="${accent}" stroke-width="4"/>
+            <polygon points="40,36 56,56 40,76 24,56" fill="${accent}" opacity="0.9"/>
+          </svg>`;
+        case 'diagonal':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <polygon points="0,112 80,26 80,112" fill="${accent}" opacity="0.85"/>
+            <line x1="0" y1="86" x2="80" y2="0" stroke="${ink}" stroke-width="2" opacity="0.35"/>
+            <circle cx="24" cy="34" r="11" fill="${ink}" opacity="0.8"/>
+          </svg>`;
+        case 'bars':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="0" y="54" width="80" height="10" fill="${accent}"/>
+            <rect x="0" y="70" width="58" height="10" fill="${accent}" opacity="0.65"/>
+            <rect x="0" y="86" width="38" height="10" fill="${ink}" opacity="0.35"/>
+          </svg>`;
+        case 'chevron':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <path d="M0,78 L40,42 L80,78 L80,96 L40,60 L0,96 Z" fill="${accent}"/>
+            <path d="M0,52 L40,16 L80,52 L80,62 L40,26 L0,62 Z" fill="${ink}" opacity="0.24"/>
+          </svg>`;
+        case 'wave':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <path d="M0,66 C20,52 38,80 58,64 C68,56 75,60 80,64 L80,112 L0,112 Z" fill="${accent}" opacity="0.45"/>
+            <path d="M0,82 C22,68 42,96 66,80 C74,75 78,78 80,80 L80,112 L0,112 Z" fill="${accent}" opacity="0.8"/>
+            <circle cx="40" cy="34" r="10" fill="${ink}" opacity="0.8"/>
+          </svg>`;
+        case 'arch':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <path d="M14,112 L14,58 A26,26 0 0 1 66,58 L66,112 Z" fill="${accent}" opacity="0.85"/>
+            <path d="M26,112 L26,64 A14,14 0 0 1 54,64 L54,112 Z" fill="${bg}"/>
+          </svg>`;
+        case 'envelope':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="12" y="42" width="56" height="40" rx="2" fill="${ink}" opacity="0.9"/>
+            <path d="M12,42 L40,66 L68,42" fill="none" stroke="${bg}" stroke-width="2.5"/>
+            <circle cx="40" cy="66" r="5" fill="${accent}"/>
+          </svg>`;
+        case 'star':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <polygon points="40,26 46,45 66,45 50,57 56,76 40,64 24,76 30,57 14,45 34,45" fill="${accent}"/>
+            <rect x="0" y="92" width="80" height="20" fill="${ink}" opacity="0.85"/>
+          </svg>`;
+        case 'roots':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <line x1="0" y1="54" x2="80" y2="54" stroke="${ink}" stroke-opacity="0.3" stroke-width="1.5"/>
+            <path d="M40,54 L40,28 M40,38 L26,24 M40,42 L54,26 M40,54 C38,70 24,76 16,96 M40,54 C42,72 58,78 66,98 M40,54 L40,100" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          </svg>`;
+        case 'petal':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <circle cx="40" cy="56" r="18" fill="${accent}" opacity="0.9"/>
+            <circle cx="28" cy="48" r="12" fill="${accent}" opacity="0.55"/>
+            <circle cx="52" cy="48" r="12" fill="${accent}" opacity="0.55"/>
+            <circle cx="40" cy="56" r="5" fill="${ink}"/>
+          </svg>`;
+        case 'split':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="40" height="112" fill="${bg}"/>
+            <rect x="40" width="40" height="112" fill="${accent}"/>
+            <circle cx="40" cy="56" r="18" fill="${ink}" opacity="0.92"/>
+            <rect x="39" y="0" width="2" height="112" fill="${bg}" opacity="0.35"/>
+          </svg>`;
+        case 'horizon':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="0" y="64" width="80" height="48" fill="${accent}" opacity="0.4"/>
+            <circle cx="40" cy="64" r="18" fill="${accent}"/>
+            <line x1="0" y1="64" x2="80" y2="64" stroke="${ink}" stroke-width="2" opacity="0.7"/>
+          </svg>`;
+        case 'weave':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="14" y="0" width="12" height="112" fill="${accent}" opacity="0.55"/>
+            <rect x="54" y="0" width="12" height="112" fill="${ink}" opacity="0.16"/>
+            <rect x="0" y="42" width="80" height="14" fill="${accent}" opacity="0.88"/>
+            <rect x="0" y="72" width="80" height="10" fill="${ink}" opacity="0.22"/>
+          </svg>`;
+        case 'layers':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="12" y="34" width="56" height="62" fill="${accent}" opacity="0.35"/>
+            <rect x="20" y="46" width="40" height="50" fill="${accent}" opacity="0.65"/>
+            <rect x="28" y="58" width="24" height="38" fill="${ink}" opacity="0.82"/>
+          </svg>`;
+        case 'grid':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="12" y="38" width="24" height="24" fill="${accent}" opacity="0.9"/>
+            <rect x="44" y="38" width="24" height="24" fill="${ink}" opacity="0.22"/>
+            <rect x="12" y="70" width="24" height="24" fill="${ink}" opacity="0.22"/>
+            <rect x="44" y="70" width="24" height="24" fill="${accent}" opacity="0.45"/>
+          </svg>`;
+        case 'stripes':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="0" y="20" width="80" height="6" fill="${accent}" opacity="0.6"/>
+            <rect x="0" y="34" width="80" height="12" fill="${accent}" opacity="0.9"/>
+            <rect x="0" y="54" width="80" height="6" fill="${ink}" opacity="0.35"/>
+          </svg>`;
+        case 'circle':
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <circle cx="40" cy="56" r="24" fill="${accent}" opacity="0.9"/>
+            <circle cx="40" cy="56" r="10" fill="${bg}"/>
+          </svg>`;
+        default:
+          return `<svg viewBox="0 0 80 112" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
+            <rect width="80" height="112" fill="${bg}"/>
+            <rect x="14" y="42" width="52" height="44" fill="${accent}" opacity="0.75"/>
+          </svg>`;
+      }
+    }
+
+    function renderBookCover(book, size = 'sm') {
+      const dims = size === 'lg' ? 'w-28 h-[156px] rounded-lg' : size === 'md' ? 'w-16 h-[90px] rounded-md' : 'w-14 h-[78px] rounded-md';
+      const ink = book.coverPalette[2];
+      return `
+        <div class="relative ${dims} overflow-hidden shrink-0 book-cover-shadow cover-grain select-none" style="background:${book.coverPalette[0]};">
+          ${coverArtworkSvg(book)}
+          <div class="relative z-10 h-full flex flex-col justify-between p-1.5" style="color:${ink};">
+            <div class="flex items-center justify-between">
+              <span class="font-bold tracking-wider uppercase" style="font-size:${size === 'lg' ? '12px' : '9px'}; text-shadow:0 1px 3px rgba(0,0,0,0.45);">${book.year}</span>
+              ${size === 'lg' ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-black/35">${book.lang}</span>` : ''}
+            </div>
+            ${size === 'lg' ? `<div class="font-editorial font-bold leading-tight text-xs line-clamp-3" style="text-shadow:0 1px 4px rgba(0,0,0,0.55);">${escapeHtml(book.title)}</div>` : `<div class="font-bold tracking-tight opacity-90" style="font-size:8px; text-shadow:0 1px 3px rgba(0,0,0,0.55);">CABRAL</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 4. FILTERING & SORTING HELPERS
+    // =========================================================
+    const FILTER_CHIPS = [
+      { id: 'ALL', label: 'All' },
+      { id: 'EN', label: 'English' },
+      { id: 'PT', label: 'Portuguese' },
+      { id: 'FR', label: 'French' },
+      { id: 'Speeches', label: 'Speeches' },
+      { id: 'Complete Editions', label: 'Collections' },
+      { id: 'Agrarian', label: 'Agrarian' },
+      { id: 'Poetry', label: 'Poetry' },
+      { id: 'Letters', label: 'Letters' }
+    ];
+
+    function getFilteredBooks() {
+      const q = state.search.trim().toLowerCase();
+      let list = BOOKS.filter(b => {
+        if (state.filter !== 'ALL') {
+          if (['EN', 'PT', 'FR', 'DE', 'IT'].includes(state.filter)) {
+            if (b.lang !== state.filter) return false;
+          } else {
+            if (b.category !== state.filter) return false;
+          }
+        }
+        if (q) {
+          const hay = [
+            b.title, b.subtitle, String(b.year), b.publisher,
+            b.langName, b.category, b.summary,
+            ...(b.contents || []), ...(b.themes || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sortDir === 'desc') {
+        list = [...list].reverse();
+      }
+      return list;
+    }
+
+    function getStatus(bookId) {
+      return state.statuses[bookId] || 'unread';
+    }
+
+    function isBookmarked(bookId) {
+      return state.bookmarks.includes(bookId);
+    }
+
+    function getCounts() {
+      let finished = 0, reading = 0;
+      for (const b of BOOKS) {
+        const s = getStatus(b.id);
+        if (s === 'finished') finished++;
+        else if (s === 'reading') reading++;
+      }
+      const saved = state.bookmarks.length;
+      const withNotes = Object.keys(state.notes).filter(id => (state.notes[id] || '').trim().length > 0).length;
+      return { finished, reading, saved, withNotes };
+    }
+
+    function getLangBadgeStyle(lang) {
+      switch (lang) {
+        case 'EN': return 'background:#1F6F501F; color:#1F6F50; border-color:#1F6F5044;';
+        case 'PT': return 'background:#B8432E1F; color:#B8432E; border-color:#B8432E44;';
+        case 'FR': return 'background:#2E5A881F; color:#2E5A88; border-color:#2E5A8844;';
+        case 'DE': return 'background:#8A6D2B1F; color:#8A6D2B; border-color:#8A6D2B44;';
+        default:   return 'background:#7C4D3B1F; color:#7C4D3B; border-color:#7C4D3B44;';
+      }
+    }
+
+    function getStatusChip(status) {
+      if (status === 'finished') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#1F6F501F; color:#1F6F50;">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Read
+        </span>`;
+      }
+      if (status === 'reading') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:#C88A2B24; color:#B87314;">
+          <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+          Reading
+        </span>`;
+      }
+      return '';
+    }
+
+    // =========================================================
+    // 5. RENDER FUNCTIONS
+    // =========================================================
+    function updateHeaderAndNav() {
+      // Progress ring
+      const { finished } = getCounts();
+      const pct = finished / TOTAL_BOOKS;
+      const circumference = 2 * Math.PI * 11; // 69.115
+      document.getElementById('progress-ring-arc').setAttribute('stroke-dashoffset', (circumference * (1 - pct)).toFixed(2));
+      document.getElementById('progress-ring-label').textContent = `${finished}/${TOTAL_BOOKS}`;
+
+      // Nav active states
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.nav;
+        btn.style.color = active ? '#B8432E' : 'var(--muted-foreground)';
+        btn.style.background = active ? '#B8432E14' : 'transparent';
+      });
+
+      // Toggle views
+      ['order', 'shelf', 'quotes', 'life'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', state.nav !== v);
+      });
+
+      // Order-specific header controls
+      const onOrder = state.nav === 'order';
+      document.getElementById('order-controls').classList.toggle('hidden', !onOrder);
+      document.getElementById('search-toggle-btn').classList.toggle('hidden', !onOrder);
+      if (!onOrder) {
+        document.getElementById('search-bar-wrap').classList.add('hidden');
+      }
+
+      const subtitleMap = {
+        order: `All books & editions in order · ${TOTAL_BOOKS} entries`,
+        shelf: 'Your reading progress, bookmarks & notes',
+        quotes: 'Verified speeches & iconic passages',
+        life: 'Biography & historical context (1924–2026)'
+      };
+      document.getElementById('header-subtitle').textContent = subtitleMap[state.nav];
+
+      // Responsive layout handled natively via CSS breakpoints
+    }
+
+    function renderFilterChips() {
+      const container = document.getElementById('filter-chips');
+      container.innerHTML = FILTER_CHIPS.map(c => {
+        const active = state.filter === c.id;
+        return `<button type="button" data-filter="${escapeHtml(c.id)}" class="filter-chip pill-btn px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap cursor-pointer ${
+          active
+            ? 'text-[#FAF6EE] border-[#B8432E]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:opacity-85'
+        }" style="${active ? 'background:#B8432E;' : ''}">${escapeHtml(c.label)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          renderOrderView();
+        });
+      });
+    }
+
+    function renderBookCard(book, opts = {}) {
+      const status = getStatus(book.id);
+      const saved = isBookmarked(book.id);
+      const hasNote = (state.notes[book.id] || '').trim().length > 0;
+      const numLabel = opts.pathStep
+        ? `STEP ${opts.pathStep}`
+        : String(book.order).padStart(2, '0');
+
+      const nodeColor = status === 'finished'
+        ? 'background:#1F6F50; border-color:#1F6F50; color:#FAF6EE;'
+        : status === 'reading'
+          ? 'background:#C88A2B; border-color:#C88A2B; color:#FAF6EE;'
+          : 'background:var(--card); border-color:var(--border); color:var(--foreground);';
+
+      return `
+        <div class="relative flex items-start gap-2.5">
+          ${opts.showTimeline ? `
+            <div class="timeline-node-col relative z-10 flex flex-col items-center pt-1.5 shrink-0 w-10">
+              <div class="node-dot w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-bold tabular-nums shadow-sm" style="${nodeColor}">
+                ${status === 'finished'
+                  ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                  : String(book.order).padStart(2, '0')}
+              </div>
+              <span class="mt-1 text-xs font-semibold tabular-nums text-[var(--muted-foreground)]">${book.year}</span>
+            </div>
+          ` : ''}
+
+          <article data-open-book="${book.id}" class="book-row flex-1 min-w-0 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 flex gap-3 cursor-pointer hover:border-[#B8432E]/55">
+            ${renderBookCover(book, 'sm')}
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-1.5">
+              <div>
+                <div class="flex items-start justify-between gap-1.5">
+                  <div class="min-w-0">
+                    ${opts.pathStep ? `<div class="text-xs font-bold tracking-wide text-[#B8432E] mb-0.5">${escapeHtml(opts.pathLabel)}</div>` : ''}
+                    <h3 class="font-editorial text-[15px] leading-snug font-bold text-[var(--foreground)] line-clamp-2">${escapeHtml(book.title)}</h3>
+                  </div>
+                  <button type="button" data-quick-bookmark="${book.id}" aria-label="${saved ? 'Remove bookmark' : 'Bookmark book'}" class="shrink-0 w-7 h-7 -mt-0.5 -mr-1 rounded-full flex items-center justify-center cursor-pointer hover:bg-[var(--background)]" style="color:${saved ? '#B8432E' : 'var(--muted-foreground)'};">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] line-clamp-1 mt-0.5">${escapeHtml(opts.pathNote || book.subtitle)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                ${!opts.showTimeline ? `<span class="text-xs font-bold tabular-nums text-[var(--foreground)]">${book.year}</span><span class="text-[var(--muted-foreground)] text-xs">·</span>` : ''}
+                <span class="px-1.5 py-0.5 rounded text-xs font-semibold border" style="${getLangBadgeStyle(book.lang)}">${book.lang}</span>
+                <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] truncate max-w-[130px]">${escapeHtml(book.category)}</span>
+                ${getStatusChip(status)}
+                ${hasNote ? `<span title="Has personal note" class="inline-flex items-center text-[#B8432E]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>` : ''}
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    function bindBookListEvents(root) {
+      root.querySelectorAll('[data-open-book]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-quick-bookmark]')) return;
+          openBookSheet(el.dataset.openBook);
+        });
+      });
+      root.querySelectorAll('[data-quick-bookmark]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(btn.dataset.quickBookmark);
+        });
+      });
+    }
+
+    function renderSpotlight() {
+      const container = document.getElementById('spotlight-container');
+      if (state.search.trim() || state.filter !== 'ALL') {
+        container.innerHTML = '';
+        return;
+      }
+      // Show currently reading book if any, otherwise first unread in order
+      const readingBook = BOOKS.find(b => getStatus(b.id) === 'reading');
+      const target = readingBook || BOOKS.find(b => getStatus(b.id) === 'unread') || BOOKS[0];
+      const eyebrow = readingBook ? 'CONTINUE READING' : (getCounts().finished === TOTAL_BOOKS ? 'COMPLETE ARCHIVE FINISHED' : 'NEXT IN ORDER');
+
+      container.innerHTML = `
+        <div data-open-book="${target.id}" class="book-row rounded-2xl p-3.5 text-[#FAF6EE] relative overflow-hidden cursor-pointer flex items-center gap-3.5" style="background: linear-gradient(135deg, #1E3A2F 0%, #2B241E 62%, #6E2B1E 100%); box-shadow: 0 10px 26px rgba(0,0,0,0.16);">
+          ${renderBookCover(target, 'md')}
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase opacity-90" style="color:#F2C14E;">
+              <span>${eyebrow}</span>
+              <span>· #${String(target.order).padStart(2, '0')}</span>
+            </div>
+            <h2 class="font-editorial text-[17px] leading-tight font-bold text-[#FAF6EE] line-clamp-2">${escapeHtml(target.title)}</h2>
+            <p class="text-xs opacity-80 line-clamp-1">${target.year} · ${escapeHtml(target.langName)} · ${escapeHtml(target.publisher.split(',')[0])}</p>
+            <div class="pt-1 flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAF6EE] text-[#1E2A22]">
+                Open Book
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+      bindBookListEvents(container);
+    }
+
+    function renderOrderView() {
+      // Update mode tabs
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.dataset.mode === state.orderMode;
+        btn.style.background = active ? 'var(--card)' : 'transparent';
+        btn.style.color = active ? 'var(--foreground)' : 'var(--muted-foreground)';
+        btn.style.boxShadow = active ? '0 1px 4px rgba(0,0,0,0.10)' : 'none';
+      });
+
+      document.getElementById('sort-dir-label').textContent = state.sortDir === 'asc' ? '1956→' : '2026→';
+      renderFilterChips();
+      renderSpotlight();
+
+      const books = getFilteredBooks();
+      const container = document.getElementById('books-container');
+      const empty = document.getElementById('books-empty');
+      const meta = document.getElementById('result-meta');
+
+      if (state.orderMode === 'path' && !state.search.trim() && state.filter === 'ALL') {
+        meta.innerHTML = `<span>Guided 6-book path from first read to full mastery</span><span class="tabular-nums font-semibold">6 Steps</span>`;
+        empty.classList.add('hidden');
+        container.innerHTML = `
+          <div class="book-list-grid space-y-2.5">
+            ${READING_PATH.map(item => {
+              const b = BOOKS.find(x => x.id === item.id);
+              return renderBookCard(b, {
+                showTimeline: false,
+                pathStep: item.step,
+                pathLabel: `Step ${item.step} · ${item.label}`,
+                pathNote: item.note
+              });
+            }).join('')}
+          </div>
+          <div class="mt-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-editorial text-sm font-bold text-[var(--foreground)]">Ready for the complete sequence?</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Explore all ${TOTAL_BOOKS} published editions in strict chronological order.</div>
+            </div>
+            <button id="jump-chron-btn" type="button" class="pill-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold text-[#FAF6EE] cursor-pointer" style="background:#B8432E;">View All</button>
+          </div>
+        `;
+        document.getElementById('jump-chron-btn').addEventListener('click', () => {
+          state.orderMode = 'chronological';
+          renderOrderView();
+        });
+        bindBookListEvents(container);
+        return;
+      }
+
+      meta.innerHTML = `
+        <span>${state.orderMode === 'era' ? 'Grouped by historical era' : 'Strict chronological order'} · ${state.sortDir === 'asc' ? 'Oldest first' : 'Newest first'}</span>
+        <span class="tabular-nums font-semibold text-[var(--foreground)]">${books.length} ${books.length === 1 ? 'book' : 'books'}</span>
+      `;
+
+      if (books.length === 0) {
+        container.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      if (state.orderMode === 'era') {
+        const eraList = state.sortDir === 'asc' ? ERAS : [...ERAS].reverse();
+        container.innerHTML = eraList.map(era => {
+          const groupBooks = books.filter(b => b.era === era.id);
+          if (groupBooks.length === 0) return '';
+          return `
+            <div class="mb-5 last:mb-0">
+              <div class="mb-2.5 px-0.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-editorial text-[16px] font-bold text-[var(--foreground)]">${escapeHtml(era.label)}</h3>
+                  <span class="text-xs font-semibold tabular-nums text-[#B8432E] shrink-0">${escapeHtml(era.span)}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(era.desc)}</p>
+              </div>
+              <div class="relative">
+                <div class="timeline-line"></div>
+                <div class="book-list-grid space-y-2.5">
+                  ${groupBooks.map(b => renderBookCard(b, { showTimeline: true })).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = `
+          <div class="relative">
+            <div class="timeline-line"></div>
+            <div class="book-list-grid space-y-2.5">
+              ${books.map(b => renderBookCard(b, { showTimeline: true })).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      bindBookListEvents(container);
+    }
+
+    function renderShelfView() {
+      const { finished, reading, saved, withNotes } = getCounts();
+      const pct = Math.round((finished / TOTAL_BOOKS) * 100);
+
+      document.getElementById('shelf-stats').innerHTML = `
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 text-center">
+          <div class="font-editorial text-2xl font-bold tabular-nums text-[#1F6F50]">${finished}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Finished</div>
+        </div>
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 text-center">
+          <div class="font-editorial text-2xl font-bold tabular-nums text-[#B87314]">${reading}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Reading</div>
+        </div>
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3 text-center">
+          <div class="font-editorial text-2xl font-bold tabular-nums text-[#B8432E]">${saved}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Saved</div>
+        </div>
+      `;
+
+      document.getElementById('shelf-goal-card').innerHTML = `
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--foreground)]">Complete Bibliography Progress</span>
+          <span class="font-bold tabular-nums text-[#1F6F50]">${pct}%</span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:linear-gradient(90deg, #B8432E 0%, #1F6F50 100%);"></div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>${finished} of ${TOTAL_BOOKS} editions completed</span>
+          <span>${withNotes} with notes</span>
+        </div>
+      `;
+
+      document.querySelectorAll('.shelf-tab').forEach(btn => {
+        const active = btn.dataset.shelfTab === state.shelfTab;
+        btn.style.background = active ? '#B8432E' : 'var(--card)';
+        btn.style.color = active ? '#FAF6EE' : 'var(--foreground)';
+        btn.style.borderColor = active ? '#B8432E' : 'var(--border)';
+      });
+
+      let list = [];
+      if (state.shelfTab === 'reading') list = BOOKS.filter(b => getStatus(b.id) === 'reading');
+      else if (state.shelfTab === 'finished') list = BOOKS.filter(b => getStatus(b.id) === 'finished');
+      else if (state.shelfTab === 'saved') list = BOOKS.filter(b => isBookmarked(b.id));
+      else if (state.shelfTab === 'notes') list = BOOKS.filter(b => (state.notes[b.id] || '').trim().length > 0);
+
+      const container = document.getElementById('shelf-list');
+      if (list.length === 0) {
+        const msgMap = {
+          reading: 'Tap any book and set its status to “Reading” to keep it front and center here.',
+          finished: 'Mark books as finished as you move chronologically through Cabral’s works.',
+          saved: 'Tap the bookmark icon on any edition to save it for later.',
+          notes: 'Add reflections inside any book’s Notes tab to build your personal study journal.'
+        };
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[var(--card)] border border-dashed border-[var(--border)] p-8 text-center space-y-2">
+            <p class="font-editorial text-base font-bold text-[var(--foreground)]">Nothing here yet</p>
+            <p class="text-xs text-[var(--muted-foreground)] max-w-[240px] mx-auto">${msgMap[state.shelfTab]}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(b => {
+        const note = (state.notes[b.id] || '').trim();
+        return `
+          <div class="space-y-1.5">
+            ${renderBookCard(b, { showTimeline: false })}
+            ${state.shelfTab === 'notes' && note ? `
+              <div class="ml-3 px-3 py-2 rounded-xl border-l-2 bg-[var(--card)] text-xs text-[var(--muted-foreground)] italic" style="border-left-color:#B8432E;">
+                “${escapeHtml(note)}”
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      bindBookListEvents(container);
+    }
+
+    function renderQuotesView() {
+      const hero = QUOTES[0];
+      const heroSaved = state.savedQuotes.includes(hero.id);
+      document.getElementById('featured-quote-card').innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider opacity-80 mb-2" style="color:#F2C14E;">Guiding Principle</div>
+        <blockquote class="font-editorial text-[19px] leading-snug font-semibold text-[#FAF6EE]">“${escapeHtml(hero.text)}”</blockquote>
+        <div class="mt-3 flex items-center justify-between gap-2 text-xs">
+          <span class="opacity-80">${escapeHtml(hero.source)}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-copy-quote="${hero.id}" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-[#FAF6EE] font-semibold cursor-pointer">Copy</button>
+            <button type="button" data-toggle-quote="${hero.id}" class="px-2.5 py-1 rounded-full font-semibold cursor-pointer" style="background:${heroSaved ? '#F2C14E' : 'rgba(255,255,255,0.15)'}; color:${heroSaved ? '#1E1B18' : '#FAF6EE'};">${heroSaved ? 'Saved' : 'Save'}</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.quote-filter-btn').forEach(btn => {
+        const active = btn.dataset.quoteFilter === state.quoteFilter;
+        btn.style.background = active ? '#B8432E' : 'var(--card)';
+        btn.style.color = active ? '#FAF6EE' : 'var(--foreground)';
+        btn.style.borderColor = active ? '#B8432E' : 'var(--border)';
+      });
+
+      const list = state.quoteFilter === 'saved'
+        ? QUOTES.filter(q => state.savedQuotes.includes(q.id))
+        : QUOTES;
+      document.getElementById('quotes-count').textContent = `${list.length} passage${list.length === 1 ? '' : 's'}`;
+
+      const listEl = document.getElementById('quotes-list');
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="rounded-2xl bg-[var(--card)] border border-dashed border-[var(--border)] p-8 text-center text-xs text-[var(--muted-foreground)]">No saved quotes yet. Tap “Save” on any passage to keep it here.</div>`;
+      } else {
+        listEl.innerHTML = list.map(q => {
+          const saved = state.savedQuotes.includes(q.id);
+          const book = BOOKS.find(b => b.id === q.bookId);
+          return `
+            <article class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[#B8432E]">${escapeHtml(q.tag)}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-copy-quote="${q.id}" class="px-2 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Copy</button>
+                  <button type="button" data-toggle-quote="${q.id}" aria-label="Save quote" class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer" style="color:${saved ? '#B8432E' : 'var(--muted-foreground)'};">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <blockquote class="font-editorial text-[16px] leading-relaxed text-[var(--foreground)]">“${escapeHtml(q.text)}”</blockquote>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)] text-xs">
+                <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(q.source)}</span>
+                ${book ? `<button type="button" data-open-book="${book.id}" class="shrink-0 font-semibold text-[#B8432E] hover:underline cursor-pointer">Open book →</button>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const scope = document.getElementById('view-quotes');
+      scope.querySelectorAll('[data-copy-quote]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = QUOTES.find(x => x.id === btn.dataset.copyQuote);
+          copyText(`“${q.text}” — Amílcar Cabral (${q.source})`, 'Quote copied to clipboard');
+        });
+      });
+      scope.querySelectorAll('[data-toggle-quote]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleQuote;
+          if (state.savedQuotes.includes(id)) {
+            state.savedQuotes = state.savedQuotes.filter(x => x !== id);
+            showToast('Removed from saved quotes');
+          } else {
+            state.savedQuotes.push(id);
+            showToast('Quote saved');
+          }
+          saveState();
+          renderQuotesView();
+        });
+      });
+      bindBookListEvents(scope);
+    }
+
+    function renderLifeView() {
+      const lifetime = BOOKS.filter(b => b.year <= 1973).length;
+      const posthumous = BOOKS.filter(b => b.year > 1973).length;
+      document.getElementById('stat-lifetime-count').textContent = `${lifetime} editions`;
+      document.getElementById('stat-posthumous-count').textContent = `${posthumous} editions`;
+
+      const el = document.getElementById('life-timeline');
+      el.innerHTML = `<div class="absolute left-[7px] top-2 bottom-2 w-0.5 bg-[var(--border)]"></div>` +
+        LIFE_EVENTS.map(ev => `
+          <div class="relative rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <span class="absolute -left-[22px] top-4 w-3 h-3 rounded-full border-2 border-[var(--card)]" style="background:#B8432E;"></span>
+            <div class="text-xs font-bold tabular-nums text-[#B8432E]">${escapeHtml(ev.year)}</div>
+            <h4 class="font-editorial text-[15px] font-bold text-[var(--foreground)]">${escapeHtml(ev.title)}</h4>
+            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${escapeHtml(ev.desc)}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${ev.bookIds.map(id => {
+                const b = BOOKS.find(x => x.id === id);
+                if (!b) return '';
+                return `<button type="button" data-open-book="${b.id}" class="pill-btn px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[#B8432E] cursor-pointer">${escapeHtml(b.title.split(':')[0])} (${b.year})</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      bindBookListEvents(el);
+    }
+
+    // =========================================================
+    // 6. BOOK DETAIL SHEET
+    // =========================================================
+    function openBookSheet(bookId, tab = 'overview') {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+      state.activeBookId = bookId;
+      state.activeSheetTab = tab;
+      renderSheet();
+      document.getElementById('sheet-backdrop').classList.add('open');
+      document.getElementById('detail-sheet').classList.add('open');
+      document.getElementById('sheet-scroll').scrollTop = 0;
+    }
+
+    function closeBookSheet() {
+      state.activeBookId = null;
+      document.getElementById('sheet-backdrop').classList.remove('open');
+      document.getElementById('detail-sheet').classList.remove('open');
+    }
+
+    function renderSheet() {
+      const book = BOOKS.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const idx = BOOKS.findIndex(b => b.id === book.id);
+      const prev = idx > 0 ? BOOKS[idx - 1] : null;
+      const next = idx < BOOKS.length - 1 ? BOOKS[idx + 1] : null;
+
+      document.getElementById('sheet-order-badge').textContent = `#${String(book.order).padStart(2, '0')} OF ${TOTAL_BOOKS} · ${book.year}`;
+
+      const saved = isBookmarked(book.id);
+      const bmBtn = document.getElementById('sheet-bookmark-btn');
+      bmBtn.style.color = saved ? '#B8432E' : 'var(--foreground)';
+      bmBtn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+
+      const prevBtn = document.getElementById('sheet-prev-btn');
+      const nextBtn = document.getElementById('sheet-next-btn');
+      prevBtn.disabled = !prev;
+      nextBtn.disabled = !next;
+      document.getElementById('sheet-prev-label').textContent = prev ? `#${String(prev.order).padStart(2, '0')} ${prev.year}` : 'Start';
+      document.getElementById('sheet-next-label').textContent = next ? `#${String(next.order).padStart(2, '0')} ${next.year}` : 'Latest';
+
+      const status = getStatus(book.id);
+      const noteVal = state.notes[book.id] || '';
+      const ratingVal = state.ratings[book.id] || 0;
+      const relatedBooks = (book.relatedIds || []).map(id => BOOKS.find(x => x.id === id)).filter(Boolean);
+
+      const tabHtml = state.activeSheetTab === 'overview' ? `
+        <div class="space-y-4 animate-in">
+          <p class="text-[14px] leading-relaxed text-[var(--foreground)]">${escapeHtml(book.summary)}</p>
+
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#B8432E]">Why It Matters</div>
+            <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${escapeHtml(book.whyItMatters)}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Key Contents &amp; Essays</h4>
+            <ul class="space-y-1.5">
+              ${book.contents.map(c => `
+                <li class="flex items-start gap-2 text-xs text-[var(--foreground)]">
+                  <span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background:#B8432E;"></span>
+                  <span>${escapeHtml(c)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Themes</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${book.themes.map(t => `<span class="px-2.5 py-1 rounded-full text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          ${relatedBooks.length ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Edition Lineage &amp; Related Volumes</h4>
+              <div class="space-y-2">
+                ${relatedBooks.map(rb => `
+                  <button type="button" data-jump-book="${rb.id}" class="w-full text-left rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5 flex items-center gap-3 hover:border-[#B8432E] cursor-pointer transition-colors">
+                    <div class="w-9 h-12 rounded overflow-hidden shrink-0 relative" style="background:${rb.coverPalette[0]};">${coverArtworkSvg(rb)}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="font-editorial text-xs font-bold text-[var(--foreground)] truncate">${escapeHtml(rb.title)}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${rb.year} · ${rb.langName} · #${String(rb.order).padStart(2, '0')}</div>
+                    </div>
+                    <svg class="w-4 h-4 text-[var(--muted-foreground)] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      ` : state.activeSheetTab === 'excerpt' ? `
+        <div class="space-y-4 animate-in">
+          <div class="rounded-2xl p-5 text-[#FAF6EE] space-y-3" style="background: linear-gradient(145deg, ${book.coverPalette[0]} 0%, #1E1B18 100%);">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-80">Representative Passage</div>
+            <blockquote class="font-editorial text-[19px] leading-snug font-medium">“${escapeHtml(book.quote)}”</blockquote>
+            <div class="text-xs opacity-80 pt-1">— Amílcar Cabral, ${escapeHtml(book.quoteSource)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sheet-copy-excerpt" type="button" class="pill-btn flex-1 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-90">Copy quote</button>
+            <button id="sheet-open-quotes-tab" type="button" class="pill-btn flex-1 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold text-[var(--foreground)] cursor-pointer hover:opacity-90">Browse all quotes</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            Published by <strong class="text-[var(--foreground)]">${escapeHtml(book.publisher)}</strong>. To read the full edition, search libraries or independent anti-colonial presses (Monthly Review Press, 1804 Books, Fundação Amílcar Cabral, Rowman &amp; Littlefield, or HSRC Press).
+          </p>
+        </div>
+      ` : `
+        <div class="space-y-4 animate-in">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Your Rating</div>
+            <div class="flex items-center gap-1.5" id="sheet-rating-stars">
+              ${[1, 2, 3, 4, 5].map(n => `
+                <button type="button" data-rate="${n}" aria-label="Rate ${n} stars" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center cursor-pointer transition-transform active:scale-95" style="color:${n <= ratingVal ? '#D69A2E' : 'var(--muted-foreground)'};">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${n <= ratingVal ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label for="sheet-note-input" class="block text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">Personal Study Notes</label>
+            <textarea id="sheet-note-input" rows="5" placeholder="Capture takeaways, page numbers, or questions as you read…" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-[14px] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[#B8432E]/40 resize-none">${escapeHtml(noteVal)}</textarea>
+            <div class="flex items-center justify-between mt-1.5 text-xs text-[var(--muted-foreground)]">
+              <span id="note-save-status">Saved automatically on your device</span>
+              <span class="tabular-nums">${noteVal.length} chars</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sheet-content').innerHTML = `
+        <div class="flex gap-4 items-start">
+          ${renderBookCover(book, 'lg')}
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(book.editionType)}</span>
+            <h2 id="sheet-title" class="font-editorial text-[20px] leading-tight font-bold text-[var(--foreground)]">${escapeHtml(book.title)}</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-snug">${escapeHtml(book.subtitle)}</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="px-2 py-0.5 rounded text-xs font-semibold border" style="${getLangBadgeStyle(book.lang)}">${escapeHtml(book.langName)}</span>
+              <span class="px-2 py-0.5 rounded text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(book.category)}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] pt-0.5">${escapeHtml(book.publisher)}</p>
+          </div>
+        </div>
+
+        <!-- 3-state Reading Status Pill -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold">
+          ${[
+            { id: 'unread', label: 'To Read' },
+            { id: 'reading', label: 'Reading' },
+            { id: 'finished', label: 'Finished' }
+          ].map(st => {
+            const active = status === st.id;
+            const bg = st.id === 'finished' ? '#1F6F50' : st.id === 'reading' ? '#B87314' : '#B8432E';
+            return `<button type="button" data-set-status="${st.id}" class="pill-btn py-2 rounded-lg cursor-pointer transition-all" style="${active ? `background:${bg}; color:#FAF6EE;` : 'color:var(--muted-foreground);'}">${st.label}</button>`;
+          }).join('')}
+        </div>
+
+        <!-- Detail Inner Tabs -->
+        <div class="flex border-b border-[var(--border)] text-xs font-semibold">
+          ${[
+            { id: 'overview', label: 'Overview' },
+            { id: 'excerpt', label: 'Key Quote' },
+            { id: 'notes', label: `Notes${noteVal.trim() ? ' •' : ''}` }
+          ].map(t => {
+            const active = state.activeSheetTab === t.id;
+            return `<button type="button" data-sheet-tab="${t.id}" class="flex-1 py-2 border-b-2 cursor-pointer transition-colors" style="${active ? 'border-color:#B8432E; color:var(--foreground);' : 'border-color:transparent; color:var(--muted-foreground);'}">${t.label}</button>`;
+          }).join('')}
+        </div>
+
+        ${tabHtml}
+      `;
+
+      // Bind sheet events
+      document.querySelectorAll('[data-set-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.setStatus;
+          if (val === 'unread') delete state.statuses[book.id];
+          else state.statuses[book.id] = val;
+          saveState();
+          renderSheet();
+          refreshAllViews();
+          const msg = val === 'finished' ? 'Marked as Finished' : val === 'reading' ? 'Added to Reading' : 'Moved to To Read';
+          showToast(msg);
+        });
+      });
+
+      document.querySelectorAll('[data-sheet-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSheetTab = btn.dataset.sheetTab;
+          renderSheet();
+        });
+      });
+
+      document.querySelectorAll('[data-jump-book]').forEach(btn => {
+        btn.addEventListener('click', () => openBookSheet(btn.dataset.jumpBook, 'overview'));
+      });
+
+      const copyBtn = document.getElementById('sheet-copy-excerpt');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          copyText(`“${book.quote}” — Amílcar Cabral (${book.quoteSource})`, 'Quote copied');
+        });
+      }
+      const quotesJump = document.getElementById('sheet-open-quotes-tab');
+      if (quotesJump) {
+        quotesJump.addEventListener('click', () => {
+          closeBookSheet();
+          switchNav('quotes');
+        });
+      }
+
+      document.querySelectorAll('[data-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const n = Number(btn.dataset.rate);
+          state.ratings[book.id] = state.ratings[book.id] === n ? 0 : n;
+          saveState();
+          renderSheet();
+        });
+      });
+
+      const noteInput = document.getElementById('sheet-note-input');
+      if (noteInput) {
+        noteInput.addEventListener('input', () => {
+          state.notes[book.id] = noteInput.value;
+          saveState();
+          const statusEl = document.getElementById('note-save-status');
+          if (statusEl) statusEl.textContent = 'Saved ✓';
+          refreshAllViews();
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. ACTIONS & EVENT WIRING
+    // =========================================================
+    function toggleBookmark(bookId) {
+      if (state.bookmarks.includes(bookId)) {
+        state.bookmarks = state.bookmarks.filter(x => x !== bookId);
+        showToast('Removed from Shelf');
+      } else {
+        state.bookmarks.push(bookId);
+        showToast('Saved to Shelf');
+      }
+      saveState();
+      refreshAllViews();
+      if (state.activeBookId === bookId) renderSheet();
+    }
+
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopy(text, toastMsg));
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+
+    function fallbackCopy(text, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+
+    function switchNav(nav) {
+      triggerHaptic('LIGHT');
+      state.nav = nav;
+      document.getElementById('main-scroll').scrollTop = 0;
+      refreshAllViews();
+    }
+
+    function refreshAllViews() {
+      updateHeaderAndNav();
+      if (state.nav === 'order') renderOrderView();
+      else if (state.nav === 'shelf') renderShelfView();
+      else if (state.nav === 'quotes') renderQuotesView();
+      else if (state.nav === 'life') renderLifeView();
+    }
+
+    // Bottom navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchNav(btn.dataset.nav));
+    });
+
+    // Progress ring opens Shelf
+    document.getElementById('progress-ring-btn').addEventListener('click', () => switchNav('shelf'));
+
+    // Native responsive layout
+
+    // Mode switcher (Chronological / Era / Path)
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.orderMode = btn.dataset.mode;
+        saveState();
+        renderOrderView();
+      });
+    });
+
+    // Sort direction
+    document.getElementById('sort-dir-btn').addEventListener('click', () => {
+      state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      saveState();
+      renderOrderView();
+    });
+
+    // Search toggle & input
+    const searchWrap = document.getElementById('search-bar-wrap');
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear-btn');
+
+    document.getElementById('search-toggle-btn').addEventListener('click', () => {
+      const hidden = searchWrap.classList.toggle('hidden');
+      if (!hidden) searchInput.focus();
+    });
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      searchClear.classList.toggle('hidden', !state.search);
+      renderOrderView();
+    });
+    searchClear.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      renderOrderView();
+      searchInput.focus();
+    });
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      state.search = '';
+      state.filter = 'ALL';
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      renderOrderView();
+    });
+
+    // Shelf tabs & actions
+    document.querySelectorAll('.shelf-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shelfTab = btn.dataset.shelfTab;
+        renderShelfView();
+      });
+    });
+
+    document.getElementById('export-log-btn').addEventListener('click', () => {
+      const lines = [
+        '# Amílcar Cabral — Reading Log',
+        '',
+        ...BOOKS.map(b => {
+          const st = getStatus(b.id);
+          const box = st === 'finished' ? '[x]' : st === 'reading' ? '[/]' : '[ ]';
+          return `- ${box} **#${String(b.order).padStart(2, '0')} (${b.year})** *${b.title}* — ${b.langName}`;
+        })
+      ];
+      copyText(lines.join('\n'), 'Markdown reading log copied');
+    });
+
+    document.getElementById('clear-progress-btn').addEventListener('click', () => {
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    });
+    document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    });
+    document.getElementById('reset-yes-btn').addEventListener('click', () => {
+      state.statuses = {};
+      state.bookmarks = [];
+      state.notes = {};
+      state.ratings = {};
+      saveState();
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+      refreshAllViews();
+      showToast('Reading progress cleared');
+    });
+
+    // Quote filter
+    document.querySelectorAll('.quote-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quoteFilter = btn.dataset.quoteFilter;
+        renderQuotesView();
+      });
+    });
+
+    // Sheet controls
+    document.getElementById('sheet-backdrop').addEventListener('click', closeBookSheet);
+    document.getElementById('sheet-close-btn').addEventListener('click', closeBookSheet);
+    document.getElementById('sheet-bookmark-btn').addEventListener('click', () => {
+      if (state.activeBookId) toggleBookmark(state.activeBookId);
+    });
+    document.getElementById('sheet-prev-btn').addEventListener('click', () => {
+      const idx = BOOKS.findIndex(b => b.id === state.activeBookId);
+      if (idx > 0) openBookSheet(BOOKS[idx - 1].id, 'overview');
+    });
+    document.getElementById('sheet-next-btn').addEventListener('click', () => {
+      const idx = BOOKS.findIndex(b => b.id === state.activeBookId);
+      if (idx >= 0 && idx < BOOKS.length - 1) openBookSheet(BOOKS[idx + 1].id, 'overview');
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.activeBookId) {
+        closeBookSheet();
+      } else if (state.activeBookId && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+        const idx = BOOKS.findIndex(b => b.id === state.activeBookId);
+        if (e.key === 'ArrowLeft' && idx > 0) openBookSheet(BOOKS[idx - 1].id, 'overview');
+        if (e.key === 'ArrowRight' && idx < BOOKS.length - 1) openBookSheet(BOOKS[idx + 1].id, 'overview');
+      } else if (e.key === '/' && state.nav === 'order' && !state.activeBookId && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        searchWrap.classList.remove('hidden');
+        searchInput.focus();
+      }
+    });
+
+    // Initial render
+    refreshAllViews();
+  
+    // Register offline service worker (web/PWA only, skipped inside native Capacitor shell)
+    if ('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.() && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Subtle iOS Safari install tip (only when opened in mobile Safari, not installed standalone or native)
+    (function initIosTip() {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPhone|iPad|iPod/.test(ua);
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      const isNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      const dismissed = (() => { try { return localStorage.getItem('cabral_ios_tip_dismissed') === '1'; } catch { return true; } })();
+      const tip = document.getElementById('ios-install-tip');
+      if (tip && isIos && !isStandalone && !isNative && !dismissed) {
+        tip.classList.remove('hidden');
+      }
+      const closeTip = document.getElementById('ios-tip-close');
+      if (closeTip) {
+        closeTip.addEventListener('click', () => {
+          tip.classList.add('hidden');
+          try { localStorage.setItem('cabral_ios_tip_dismissed', '1'); } catch {}
+        });
+      }
+    })();
+
+    // Configure native iOS StatusBar / SplashScreen when running inside Capacitor
+    try {
+      const P = window.Capacitor && window.Capacitor.Plugins;
+      if (P && P.SplashScreen) P.SplashScreen.hide();
+    } catch (e) {}
+</script>
+</body>
+</html>

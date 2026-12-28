@@ -1,0 +1,24 @@
+{
+  "name": "cabral-archive-ios",
+  "version": "1.0.0",
+  "description": "Cabral Archive — Complete Works of Amílcar Cabral (1956–2026) packaged for iOS with Capacitor",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./www/styles.css --minify",
+    "build": "npm run build:css",
+    "sync": "npm run build && npx cap sync ios",
+    "ios": "npx cap open ios",
+    "preview": "npx serve www -l 4173"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "tailwindcss": "^3.4.19"
+  }
+}
