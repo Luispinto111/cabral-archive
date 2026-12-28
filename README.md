@@ -32,7 +32,7 @@ Requires an **Apple Developer Program** account (**\$99/year**) and a **Mac with
    ```
 3. In Xcode:
    - Select **App → Signing & Capabilities**.
-   - Choose your **Apple Developer Team** and set a unique **Bundle Identifier** (e.g. `com.yourname.cabralarchive`).
+   - Choose your **Apple Developer Team** (individual account) — **Bundle Identifier** is already set to `com.luispinto.cabralarchive`.
    - Run directly on your plugged-in iPhone to test, or select **Any iOS Device (arm64) → Product → Archive**.
 4. Click **Distribute App → App Store Connect** to send it to **TestFlight** (invite testers via link) and submit to the **Apple App Store** so anyone can download it.
 
