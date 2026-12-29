@@ -1,4 +1,4 @@
-const CACHE = 'cabral-archive-v1';
+const CACHE = 'cabral-archive-v2';
 const ASSETS = [
   './',
   './index.html',
